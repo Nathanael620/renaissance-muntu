@@ -3,8 +3,10 @@ import { BookOpen, ExternalLink } from "lucide-react";
 import bibliothequeBg from "../assets/images/optimized/bibliotheque.webp";
 import publisherLogo from "../assets/icons/optimized/zero-revenge-books.webp";
 import BookCard from "../components/bibliotheque";
+import { AudioBookCard } from "../components/bibliotheque";
 import { ManifestoCard } from "../components/manifestes";
 import { CHARIOW_STORE_URL, libraryBooks } from "../data/libraryData";
+import { audioBooksList } from "../data/audioBooksData";
 import { manifestes } from "../data/manifestesData";
 import { useFadeIn } from "../hooks/useFadeIn";
 import { cn } from "../utils/cn";
@@ -218,6 +220,57 @@ export default function Bibliotheque() {
           >
             {translateContent("Voir tous les manifestes ")}<ExternalLink className="h-4 w-4" aria-hidden />
           </a>
+        </div>
+      </section>
+
+      {/* ——— Versions audio ——— */}
+      <section
+        id="nos-versions-audio"
+        className="scroll-mt-24 rounded-[2rem] bg-creme-clair px-6 py-10 shadow-sm sm:px-8 lg:px-10"
+        aria-labelledby="bibliotheque-audio-title"
+      >
+        <div className="mx-auto max-w-[1440px]">
+          <div className="mb-10 flex items-center justify-center gap-4 md:mb-12">
+            <span className="hidden h-px max-w-40 flex-1 bg-or/60 sm:block" aria-hidden />
+            <h2
+              id="bibliotheque-audio-title"
+              className="text-center font-serif text-2xl font-semibold uppercase tracking-wide text-vert md:text-3xl"
+            >
+              {translateContent("Versions audio ")}
+            </h2>
+            <span className="hidden h-px max-w-40 flex-1 bg-or/60 sm:block" aria-hidden />
+          </div>
+
+          <p className="mb-10 max-w-2xl mx-auto text-center font-sans text-sm leading-relaxed text-anthracite/80 sm:text-base">
+            {translateContent(
+              "Écoutez nos ouvrages où que vous soyez. Chaque version audio est proposée à 21 $ et sera disponible à l'achat prochainement.",
+            )}
+          </p>
+
+          <div
+            className={cn(
+              "grid grid-cols-1 gap-6 sm:grid-cols-2 xl:grid-cols-3 xl:gap-8",
+              visible && "animate-fade-in",
+            )}
+          >
+          {audioBooksList.length > 0 ? (
+            audioBooksList.map((audio) => {
+              const book = libraryBooks.find((b) => b.id === audio.bookId);
+              return (
+                <AudioBookCard
+                  key={audio.id}
+                  audio={audio}
+                  cover={book?.cover}
+                  bookTitle={book?.title}
+                />
+              );
+            })
+          ) : (
+            <p className="col-span-full text-center font-sans text-sm text-anthracite/70">
+              {translateContent("La collection de versions audio sera bientôt disponible.")}
+            </p>
+          )}
+          </div>
         </div>
       </section>
 

@@ -98,6 +98,18 @@ const extra: Record<string, string> = {
   "Partager expériences, opinions et bonnes pratiques.": "Share experiences, perspectives, and good practices.",
   "À venir": "Coming soon",
   "available": "Available",
+  "PARTENAIRES": "PARTNERS",
+  "DONATEURS": "DONORS",
+  "Aucun partenaire annoncé pour le moment.": "No partners announced yet.",
+  "Aucun donateur annoncé pour le moment.": "No donors announced yet.",
+  "Version audio disponible prochainement": "Audio version coming soon",
+  "Version audio à venir — achat indisponible pour le moment": "Audio version coming soon — purchase unavailable for the moment",
+  "Soutenir la vision": "Supporting the vision",
+  "Les organisations et structures qui marchent avec nous pour porter des projets durables.": "Organizations and structures working with us to carry sustainable projects.",
+  "Les personnes et structures qui soutiennent financièrement le mouvement.": "People and structures financially supporting the movement.",
+  "Versions audio": "Audio versions",
+  "Écoutez nos ouvrages où que vous soyez. Chaque version audio est proposée à 21 $ et sera disponible à l'achat prochainement.": "Listen to our books wherever you are. Each audio version is offered at 21 $ and will be available for purchase soon.",
+  "La collection de versions audio sera bientôt disponible.": "The audio versions collection will be available soon.",
 };
 
 export default extra;

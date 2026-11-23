@@ -83,3 +83,33 @@ export const equipeCompetencesTransverses = [
   "Leadership",
   "Transmission des savoirs",
 ] as const;
+
+/** Partenaire du mouvement — structure prête à être alimentée ultérieurement. */
+export interface Partenaire {
+  /** Nom de l'organisation ou de la structure partenaire. */
+  name: string;
+  /** Fonction ou secteur d'activité (facultatif). */
+  role?: string;
+  /** Présentation courte (facultatif). */
+  description?: string;
+  /** Logo ou photographie — `null` tant qu'aucun visuel n'est fourni. */
+  image: string | null;
+  /** Site web du partenaire (facultatif). */
+  website?: string;
+}
+
+/** Donateur du mouvement — structure prête à être alimentée ultérieurement. */
+export interface Donateur {
+  /** Nom du donateur. */
+  name: string;
+  /** Présentation courte (facultatif). */
+  description?: string;
+  /** Logo ou photographie — `null` tant qu'aucun visuel n'est fourni. */
+  image: string | null;
+}
+
+/** Partenaires — aucun partenaire déclaré pour le moment. */
+export const partenaires: Partenaire[] = [];
+
+/** Donateurs — aucun donateur déclaré pour le moment. */
+export const donateurs: Donateur[] = [];

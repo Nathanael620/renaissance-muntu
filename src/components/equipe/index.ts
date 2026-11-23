@@ -5,6 +5,8 @@ export { default as EquipeMembres } from "./EquipeMembres";
 export { default as EquipeMembreCard } from "./EquipeMembreCard";
 export { default as EquipePhotoPlaceholder } from "./EquipePhotoPlaceholder";
 export { default as EquipeDirection } from "./EquipeDirection";
+export { default as EquipePartenaires } from "./EquipePartenaires";
+export { default as EquipeDonateurs } from "./EquipeDonateurs";
 export { default as EquipeDomaines } from "./EquipeDomaines";
 export { default as EquipeVision } from "./EquipeVision";
 export { default as EquipeCitation } from "./EquipeCitation";

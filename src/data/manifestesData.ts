@@ -93,7 +93,7 @@ export const manifestes: Manifesto[] = [
     badge: "À lire",
     author: "Oscar Elimby",
     paywall: true,
-    price: 36,
+    price: 3,
     currency: "$ CAD",
     shopUrl: "https://nyrtmmxf.mychariow.com/prd_fx2oe8os",
     preamble: {
@@ -323,7 +323,7 @@ export const manifestes: Manifesto[] = [
     badge: "À lire",
     author: "Oscar Elimby",
     paywall: true,
-    price: 36,
+    price: 3,
     currency: "$ CAD",
     shopUrl: "https://nyrtmmxf.mychariow.com/prd_1y51ff6x",
     preamble: {
@@ -442,7 +442,7 @@ export const manifestes: Manifesto[] = [
     badge: "À lire",
     author: "Oscar Elimby",
     paywall: true,
-    price: 36,
+    price: 3,
     currency: "$ CAD",
     shopUrl: "https://nyrtmmxf.mychariow.com/prd_mx5tzuy3",
     preamble: {

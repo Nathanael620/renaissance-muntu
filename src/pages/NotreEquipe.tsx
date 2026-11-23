@@ -3,9 +3,11 @@ import {
   EquipeCTA,
   EquipeDirection,
   EquipeDomaines,
+  EquipeDonateurs,
   EquipeHero,
   EquipeIntro,
   EquipeMembres,
+  EquipePartenaires,
   EquipeVision,
 } from "../components/equipe";
 
@@ -21,6 +23,8 @@ export default function NotreEquipe() {
       <EquipeHero />
       <EquipeIntro />
       <EquipeMembres />
+      <EquipePartenaires />
+      <EquipeDonateurs />
       <EquipeDirection />
       <EquipeDomaines />
       <EquipeVision />
