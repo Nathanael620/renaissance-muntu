@@ -493,6 +493,21 @@ const content: Record<string, string> = {
     "Book not found | Muntu Library",
   "ISBN": "ISBN",
   "Pages": "Pages",
+
+  /* Donateurs et partenaires — page Notre Équipe (données dynamiques API Laravel) */
+  "Chargement des donateurs...": "Loading donors...",
+  "Chargement des partenaires...": "Loading partners...",
+  "Impossible de charger les donateurs pour le moment.":
+    "Unable to load donors at the moment.",
+  "Impossible de charger les partenaires pour le moment.":
+    "Unable to load partners at the moment.",
+  "Réessayer": "Try again",
+  "DONATEURS": "DONORS",
+  "PARTENAIRES": "PARTNERS",
+  "Les personnes et structures qui soutiennent financièrement le mouvement. ": "The people and organizations that financially support the movement. ",
+  "Les organisations et structures qui marchent avec nous pour porter des projets durables. ": "The organizations and structures that walk with us to carry sustainable projects. ",
+  "Aucun donateur annoncé pour le moment. ": "No donors announced at the moment. ",
+  "Aucun partenaire annoncé pour le moment. ": "No partners announced at the moment. ",
 };
 
 export default content;
