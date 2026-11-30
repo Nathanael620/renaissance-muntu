@@ -9,6 +9,7 @@ import {
   EquipeMembres,
   EquipePartenaires,
   EquipeVision,
+  EquipeTransparenceFinanciere,
 } from "../components/equipe";
 
 /**
@@ -30,6 +31,7 @@ export default function NotreEquipe() {
       <EquipeVision />
       <EquipeCitation />
       <EquipeCTA />
+      <EquipeTransparenceFinanciere />
     </div>
   );
 }

@@ -11,3 +11,4 @@ export { default as EquipeDomaines } from "./EquipeDomaines";
 export { default as EquipeVision } from "./EquipeVision";
 export { default as EquipeCitation } from "./EquipeCitation";
 export { default as EquipeCTA } from "./EquipeCTA";
+export { default as EquipeTransparenceFinanciere } from "./EquipeTransparenceFinanciere";
