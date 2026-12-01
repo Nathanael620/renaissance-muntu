@@ -95,9 +95,9 @@ export default function Footer() {
           <ul className="mt-5 flex flex-wrap gap-2" aria-label={translateContent("Réseaux sociaux")}>
             {[
               { Icon: IconFacebook, label: "Facebook", href: "https://www.facebook.com/share/1AX46GCkQg/" },
-              { Icon: IconX, label: "X", href: "https://x.com/Elimba_Dikalo" },
+              { Icon: IconX, label: "X", href: "https://x.com/Elimba_Dikalo_" },
               { Icon: IconLinkedin, label: "LinkedIn", href: "https://www.linkedin.com/in/pour-la-renaissance-du-muntu-532a1542a?utm_source=share_via&utm_content=profile&utm_medium=member_android" },
-              { Icon: IconYoutube, label: "YouTube", href: "https://youtube.com/@pourlarenaissancedumuntu?si=7Ji0YRGdDkcPW0Ml" },
+              { Icon: IconYoutube, label: "YouTube", href: "https://www.youtube.com/@ElimbaDikaloRenaissanceduMuntu" },
               { Icon: IconInstagram, label: "Instagram", href: "https://www.instagram.com/pourlarenaissancedu?utm_source=qr&igsh=MXh5dTFqZThyZjF4cw==" },
               { Icon: IconTikTok, label: "TikTok", href: "https://www.tiktok.com/@pour.la.renaissan?_r=1&_t=ZS-98qX3f0yDEl" },
             ].map(({ Icon, label, href }) => (
