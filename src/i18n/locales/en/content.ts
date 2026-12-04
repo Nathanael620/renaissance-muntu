@@ -508,6 +508,54 @@ const content: Record<string, string> = {
   "Les organisations et structures qui marchent avec nous pour porter des projets durables. ": "The organizations and structures that walk with us to carry sustainable projects. ",
   "Aucun donateur annoncé pour le moment. ": "No donors announced at the moment. ",
   "Aucun partenaire annoncé pour le moment. ": "No partners announced at the moment. ",
+
+  "Accès donateur autorisé.": "Donor access authorized.",
+  "Adresse e-mail": "Email address",
+  "Ce lien est invalide, expiré ou a déjà été utilisé. Demandez un nouveau lien pour continuer.":
+    "This link is invalid, expired, or has already been used. Request a new link to continue.",
+  "Cette section présente les informations financières réservées aux donateurs dont l’accès a été confirmé.":
+    "This section presents financial information reserved for donors whose access has been confirmed.",
+  "Déconnexion en cours…": "Signing out…",
+  "Demander un lien d’accès": "Request an access link",
+  "Demander ou retrouver mon lien d’accès": "Request or retrieve my access link",
+  "Envoi en cours…": "Sending…",
+  "Espace donateur": "Donor access",
+  "Impossible de vérifier l’accès pour le moment. Aucune donnée financière n’a été chargée.":
+    "Access could not be verified right now. No financial data has been loaded.",
+  "Impossible de vérifier votre accès pour le moment. Aucune donnée financière n’a été chargée.":
+    "Your access could not be verified right now. No financial data has been loaded.",
+  "La déconnexion n’a pas pu être confirmée. Les données financières restent masquées.":
+    "Sign-out could not be confirmed. Financial data remains hidden.",
+  "La liste des contributions est réservée aux donateurs dont l’accès a été confirmé.":
+    "The contributions list is reserved for donors whose access has been confirmed.",
+  "La liste des contributions n’a pas été chargée, car l’accès n’a pas pu être vérifié.":
+    "The contributions list was not loaded because access could not be verified.",
+  "L’accès aux informations financières est confirmé de manière sécurisée par notre service.":
+    "Access to financial information is securely confirmed by our service.",
+  "Le lien n’a pas pu être vérifié. Réessayez plus tard ou demandez un nouveau lien.":
+    "The link could not be verified. Try again later or request a new link.",
+  "Le service d’accès est temporairement indisponible. Réessayez.":
+    "The access service is temporarily unavailable. Please try again.",
+  "Le service d’accès est temporairement indisponible. Vérifiez votre connexion et réessayez.":
+    "The access service is temporarily unavailable. Check your connection and try again.",
+  "Recevoir un nouveau lien d’accès": "Get a new access link",
+  "Se déconnecter": "Sign out",
+  "Si cette adresse correspond à un don éligible, un lien d’accès sera envoyé.":
+    "If this address matches an eligible donation, an access link will be sent.",
+  "Saisissez l’adresse e-mail associée à votre don. La réponse sera identique que cette adresse corresponde ou non à un don éligible.":
+    "Enter the email address associated with your donation. The response is the same whether or not this address matches an eligible donation.",
+  "Trop de demandes ont été envoyées. Veuillez patienter avant de réessayer.":
+    "Too many requests have been sent. Please wait before trying again.",
+  "Trop de tentatives ont été effectuées. Veuillez patienter avant de réessayer.":
+    "Too many attempts have been made. Please wait before trying again.",
+  "Transparence financière": "Financial transparency",
+  "Vérification de l’accès aux contributions…": "Checking access to contributions…",
+  "Vérification de l’accès à la transparence financière…":
+    "Checking access to financial transparency…",
+  "Vérification de votre accès sécurisé…": "Verifying your secure access…",
+  "Vérifier à nouveau": "Verify again",
+  "La demande n’a pas pu être traitée. Veuillez réessayer plus tard.":
+    "The request could not be processed. Please try again later.",
 };
 
 export default content;

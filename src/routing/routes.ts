@@ -11,6 +11,7 @@ export type RouteName =
   | "transmission"
   | "academy"
   | "team"
+  | "donorAccess"
   | "donationSuccess"
   | "donationCancel"
   | "adminLogin"
@@ -41,6 +42,7 @@ const routes: RouteDefinition[] = [
   { name: "transmission", fr: "/transmission-muntu", en: "/en/transmission-muntu" },
   { name: "academy", fr: "/academie-muntu", en: "/en/muntu-academy" },
   { name: "team", fr: "/notre-equipe", en: "/en/our-team" },
+  { name: "donorAccess", fr: "/donateur/acces", en: "/en/donor/access" },
   { name: "donationSuccess", fr: "/don-success", en: "/en/don-success", aliases: ["/don/success", "/soutenir/succes"] },
   { name: "donationCancel", fr: "/don-cancel", en: "/en/don-cancel", aliases: ["/don/cancel", "/soutenir/annulation"] },
   { name: "adminLogin", fr: "/admin/connexion", en: "/en/admin/connexion" },

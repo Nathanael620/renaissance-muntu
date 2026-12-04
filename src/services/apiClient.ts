@@ -189,8 +189,11 @@ export async function apiPost<TResponse>(
   });
 }
 
-export function apiGet<TResponse>(path: string): Promise<TResponse> {
-  return request<TResponse>(path, "GET");
+export function apiGet<TResponse>(
+  path: string,
+  options: Pick<RequestOptions, "credentials"> = {},
+): Promise<TResponse> {
+  return request<TResponse>(path, "GET", undefined, options);
 }
 
 export async function initializeCsrf(): Promise<void> {

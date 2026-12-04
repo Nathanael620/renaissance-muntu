@@ -7,6 +7,7 @@ import Home from "./pages/Home";
 import AdminRouteGuard from "./components/AdminRouteGuard";
 import AdminUserProvider from "./components/AdminUserProvider";
 import type { AdminUser } from "./services/adminService";
+import { hasCapturedDonorAccessToken } from "./services/donorAccessToken";
 import { navigateToPath, resolveRoute, type RouteName } from "./routing/routes";
 
 const Elimba = lazy(() => import("./pages/Elimba"));
@@ -18,6 +19,7 @@ const ManifestePage = lazy(() => import("./pages/ManifestePage"));
 const TransmissionMuntu = lazy(() => import("./pages/TransmissionMuntu"));
 const AcademieMuntu = lazy(() => import("./pages/AcademieMuntu"));
 const NotreEquipe = lazy(() => import("./pages/NotreEquipe"));
+const DonorAccessPage = lazy(() => import("./pages/DonorAccessPage"));
 const DonationSuccess = lazy(() => import("./pages/DonationSuccess"));
 const DonationCancel = lazy(() => import("./pages/DonationCancel"));
 const AdminLoginPage = lazy(() => import("./pages/admin/AdminLoginPage"));
@@ -38,6 +40,7 @@ const routeComponents = {
   transmission: TransmissionMuntu,
   academy: AcademieMuntu,
   team: NotreEquipe,
+  donorAccess: DonorAccessPage,
   donationSuccess: DonationSuccess,
   donationCancel: DonationCancel,
   adminLogin: AdminLoginPage,
@@ -98,6 +101,11 @@ const pageMetaByRoute: Partial<Record<RouteName, { title: string; description: s
     description:
       "Notre Équipe — Des femmes et des hommes engagés au service de la vision de Pour la Renaissance du Muntu : conscience collective, responsabilités partagées et renaissance des consciences, des peuples et de la civilisation.",
   },
+  donorAccess: {
+    title: "Accès donateur | Pour la Renaissance du Muntu",
+    description:
+      "Accès sécurisé à la transparence financière de Pour la Renaissance du Muntu.",
+  },
   donationSuccess: {
     title: "Don reçu | Pour la Renaissance du Muntu",
     description:
@@ -148,7 +156,12 @@ function App() {
   const [pathname, setPathname] = useState(
     window?.location?.pathname ?? "/",
   );
-  const route = resolveRoute(pathname);
+  const currentRoute = resolveRoute(pathname);
+  const isLegacyDonorAccessLink =
+    currentRoute.name === "team" && hasCapturedDonorAccessToken();
+  const route = isLegacyDonorAccessLink
+    ? { ...currentRoute, name: "donorAccess" as const }
+    : currentRoute;
 
   useEffect(() => {
     const onLanguageChange = (language: string) => setActiveLanguage(language);
@@ -182,6 +195,19 @@ function App() {
       window.removeEventListener("admin-session-expired", onAdminSessionExpired);
     };
   }, []);
+
+  useEffect(() => {
+    if (!isLegacyDonorAccessLink) return;
+
+    const accessPath =
+      route.language === "en" ? "/en/donor/access" : "/donateur/acces";
+    window.history.replaceState(
+      window.history.state,
+      "",
+      `${accessPath}${window.location.search}${window.location.hash}`,
+    );
+    window.dispatchEvent(new Event("routechange"));
+  }, [isLegacyDonorAccessLink, route.language]);
 
   /* Retour en haut de page à chaque changement de route */
   useEffect(() => {

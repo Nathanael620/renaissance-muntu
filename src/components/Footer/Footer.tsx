@@ -5,7 +5,7 @@ import {
   MapPin,
   Phone,
 } from "lucide-react";
-import logo from "../../assets/icons/renaissance.png";
+import logo from "../../assets/new-logo.jpeg";
 import { brand, contact, footerLinks } from "../../data/siteData";
 import { requestContactModal } from "../ContactModal/contactModalEvents";
 import { localizedPath, navigateToPath } from "../../routing/routes";
@@ -86,9 +86,11 @@ export default function Footer() {
       <div className="mx-auto grid max-w-[1440px] grid-cols-1 gap-10 px-4 py-14 sm:grid-cols-2 md:px-8 lg:grid-cols-6 lg:gap-6 lg:px-10 lg:py-16">
         {/* Marque + réseaux */}
         <div className="lg:col-span-1">
-          <div className="inline-block rounded-md bg-white px-2 py-2">
-            <img src={logo} alt={translateContent(brand.name)} className="h-14 w-auto object-contain" />
-          </div>
+          <img
+            src={logo}
+            alt={translateContent(brand.name)}
+            className="h-auto w-48 object-contain sm:w-52"
+          />
           <p className="mt-4 font-sans text-xs leading-relaxed text-white/70">
             {translateContent(brand.slogan)}
           </p>

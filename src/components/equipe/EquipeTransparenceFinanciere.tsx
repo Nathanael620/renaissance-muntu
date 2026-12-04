@@ -167,7 +167,7 @@ export default function EquipeTransparenceFinanciere() {
           </h2>
           <p className="mt-4 font-sans text-sm leading-relaxed text-anthracite/80 sm:text-base">
             {translateContent(
-              "Cette section permet de consulter publiquement les informations financières actuellement disponibles.",
+              "Cette section présente les informations financières réservées aux donateurs dont l’accès a été confirmé.",
             )}
           </p>
         </div>

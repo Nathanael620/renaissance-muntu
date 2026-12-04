@@ -1,6 +1,6 @@
 import { translateContent } from "../../i18n/translateContent";
 import { BookOpen, GraduationCap, Heart, Users } from "lucide-react";
-import logo from "../../assets/icons/renaissance.png";
+import logo from "../../assets/new-logo.jpeg";
 import elimbaIcon from "../../assets/icons/optimized/elimba.webp";
 import { architectureItems } from "../../data/siteData";
 import { cn } from "../../utils/cn";
@@ -12,11 +12,13 @@ function ItemIcon({ index }: { index: number }) {
   const wrap =
     "flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-full border border-or/40 bg-white";
 
-  if (index === 0 || index === 1) {
+  if (index === 1) {
     return (
-      <div className={wrap}>
-        <img src={logo} alt={translateContent("")} className="h-10 w-10 object-contain object-left" />
-      </div>
+      <img
+        src={logo}
+        alt={translateContent("")}
+        className="h-auto w-36 shrink-0 object-contain"
+      />
     );
   }
   if (index === 2) {

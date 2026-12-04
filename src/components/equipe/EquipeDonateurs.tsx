@@ -3,6 +3,7 @@ import { translateContent } from "../../i18n/translateContent";
 import { useFadeIn } from "../../hooks/useFadeIn";
 import { cn } from "../../utils/cn";
 import { getPublicDonors, type PublicDonor } from "../../services/publicService";
+import { useDonorAccess } from "./donorAccessContext";
 
 /**
  * Section — DONATEURS.
@@ -11,11 +12,13 @@ import { getPublicDonors, type PublicDonor } from "../../services/publicService"
  */
 export default function EquipeDonateurs() {
   const { ref, visible } = useFadeIn<HTMLElement>();
+  const { state: accessState } = useDonorAccess();
   const [donors, setDonors] = useState<PublicDonor[] | null>(null);
   const [error, setError] = useState<Error | null>(null);
   const [reloadKey, setReloadKey] = useState(0);
 
   useEffect(() => {
+    if (accessState !== "authorized") return;
     let active = true;
 
     getPublicDonors()
@@ -29,9 +32,11 @@ export default function EquipeDonateurs() {
     return () => {
       active = false;
     };
-  }, [reloadKey]);
+  }, [accessState, reloadKey]);
 
-  const isLoading = donors === null && error === null;
+  const isLoading =
+    accessState === "checking" ||
+    (accessState === "authorized" && donors === null && error === null);
 
   return (
     <section
@@ -64,7 +69,29 @@ export default function EquipeDonateurs() {
         >
           {isLoading && (
             <p className="col-span-full mt-10 rounded-[1.75rem] border border-dashed border-or/40 bg-creme-clair p-8 text-center font-sans text-sm text-anthracite/70">
-              {translateContent("Chargement des donateurs...")}
+              {translateContent("Vérification de l’accès aux contributions…")}
+            </p>
+          )}
+
+          {accessState === "denied" && (
+            <p className="col-span-full rounded-[1.75rem] border border-or/25 bg-white p-6 text-sm leading-relaxed text-anthracite/80">
+              {translateContent(
+                "La liste des contributions est réservée aux donateurs dont l’accès a été confirmé.",
+              )}{" "}
+              <a
+                href="/donateur/acces"
+                className="font-semibold text-vert underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-vert"
+              >
+                {translateContent("Demander un lien d’accès")}
+              </a>
+            </p>
+          )}
+
+          {accessState === "error" && (
+            <p role="alert" className="col-span-full rounded-[1.75rem] border border-or/25 bg-white p-6 text-sm leading-relaxed text-anthracite/80">
+              {translateContent(
+                "La liste des contributions n’a pas été chargée, car l’accès n’a pas pu être vérifié.",
+              )}
             </p>
           )}
 
@@ -83,7 +110,7 @@ export default function EquipeDonateurs() {
             </div>
           )}
 
-          {!isLoading && !error && donors!.length > 0 && (
+          {accessState === "authorized" && !isLoading && !error && donors!.length > 0 && (
             <>
               {donors!.map((donor) => (
                 <article
@@ -106,7 +133,7 @@ export default function EquipeDonateurs() {
             </>
           )}
 
-          {!isLoading && !error && donors!.length === 0 && (
+          {accessState === "authorized" && !isLoading && !error && donors!.length === 0 && (
             <p className="col-span-full mt-10 rounded-[1.75rem] border border-dashed border-or/40 bg-creme-clair p-8 text-center font-sans text-sm text-anthracite/70">
               {translateContent("Aucun donateur annoncé pour le moment. ")}
             </p>

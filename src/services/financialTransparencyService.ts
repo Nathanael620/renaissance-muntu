@@ -147,7 +147,9 @@ function isPaginatedFinancialTransactions(
 export async function getFinancialTransparencySummary(): Promise<
   FinancialTransparencySummary
 > {
-  const raw = await apiGet<unknown>("/api/financial-transparency");
+  const raw = await apiGet<unknown>("/api/financial-transparency", {
+    credentials: "include",
+  });
   if (isFinancialTransparencySummary(raw)) return raw;
   throw new Error("Réponse invalide du serveur.");
 }
@@ -158,7 +160,7 @@ export async function getFinancialTransparencyTransactions(
 ): Promise<PaginatedFinancialTransactions> {
   const params = new URLSearchParams({ filter, page: String(page) });
   const path = `/api/financial-transparency/transactions?${params.toString()}`;
-  const raw = await apiGet<unknown>(path);
+  const raw = await apiGet<unknown>(path, { credentials: "include" });
   if (isPaginatedFinancialTransactions(raw)) {
     return {
       current_page: raw.current_page,
