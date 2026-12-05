@@ -1,7 +1,7 @@
 import { translateContent } from "../../i18n/translateContent";
 import { useEffect, useId, useState } from "react";
 import { Heart, Menu, X } from "lucide-react";
-import logo from "../../assets/new-logo.jpeg";
+import logo from "../../assets/hero.png";
 import { brand, navLinks } from "../../data/siteData";
 import { useScrollPosition } from "../../hooks/useScrollPosition";
 import { cn } from "../../utils/cn";
@@ -70,7 +70,7 @@ export default function Navbar() {
             event.preventDefault();
             navigateToPath("/");
           }}
-          className="flex w-24 shrink-0 items-center transition-opacity hover:opacity-90 sm:w-32 lg:w-36 xl:w-40"
+          className="flex w-28 shrink-0 items-center transition-opacity hover:opacity-90 sm:w-36 lg:w-40 xl:w-44"
           aria-label={translateContent(brand.name)}
         >
           <img

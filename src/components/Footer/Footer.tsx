@@ -5,7 +5,7 @@ import {
   MapPin,
   Phone,
 } from "lucide-react";
-import logo from "../../assets/new-logo.jpeg";
+import logo from "../../assets/hero.png";
 import { brand, contact, footerLinks } from "../../data/siteData";
 import { requestContactModal } from "../ContactModal/contactModalEvents";
 import { localizedPath, navigateToPath } from "../../routing/routes";
