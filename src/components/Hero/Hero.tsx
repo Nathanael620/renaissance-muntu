@@ -7,7 +7,7 @@ import africaBg from "../../assets/images/optimized/Africa.webp";
 import bibliothequeBg from "../../assets/images/optimized/bibliotheque.webp";
 import elimbaBg from "../../assets/images/optimized/elimba.webp";
 import engagementBg from "../../assets/images/optimized/engagement.webp";
-import elimbaIcon from "../../assets/icons/optimized/elimba.webp";
+import elimbaIcon from "../../assets/icons/optimized/elimba-dikalo-v2.webp";
 import { heroContent } from "../../data/siteData";
 import { cn } from "../../utils/cn";
 import { navigateTo } from "../../utils/navigate";

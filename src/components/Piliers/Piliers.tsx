@@ -3,7 +3,7 @@ import { useFadeIn } from "../../hooks/useFadeIn";
 import { pillars } from "../../data/siteData";
 import { cn } from "../../utils/cn";
 import africaIcon from "../../assets/icons/optimized/Africa.webp";
-import elimbaIcon from "../../assets/icons/optimized/elimba.webp";
+import elimbaIcon from "../../assets/icons/optimized/elimba-dikalo-v2.webp";
 import transmissionIcon from "../../assets/icons/optimized/transmission.webp";
 import academieIcon from "../../assets/icons/optimized/academie.webp";
 import bibliothequeIcon from "../../assets/icons/optimized/bibliotheque.webp";

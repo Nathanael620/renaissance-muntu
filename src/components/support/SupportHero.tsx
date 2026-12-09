@@ -1,6 +1,6 @@
 import { translateContent } from "../../i18n/translateContent";
 import { heroContent } from "../../data/siteData";
-import elimbaLogo from "../../assets/icons/optimized/elimba.webp";
+import elimbaLogo from "../../assets/icons/optimized/elimba-dikalo-v2.webp";
 import menerLogo from "../../assets/images/optimized/Mener_Autrement.webp";
 
 export default function SupportHero() {
