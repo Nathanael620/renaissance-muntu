@@ -23,6 +23,7 @@ export default function Navbar() {
   const isSupportPage = currentRoute.name === "support";
   /* Pages de consultation d'un ouvrage : navbar à fond constant comme sur /soutenir. */
   const isConsultationPage = currentRoute.name === "book";
+  const isDonorAccessPage = currentRoute.name === "donorAccess";
 
   useEffect(() => {
     const onRouteChange = () => setPathname(window.location.pathname);
@@ -58,7 +59,7 @@ export default function Navbar() {
         /* Mobile : fond blanc solide (maquette) */
         "bg-white lg:bg-transparent",
         /* Desktop scroll : fond vert semi-opaque pour lisibilité */
-        (scrolled || isSupportPage || isConsultationPage) &&
+        (scrolled || isSupportPage || isConsultationPage || isDonorAccessPage) &&
           "lg:bg-vert/90 lg:backdrop-blur-sm lg:shadow-md",
       )}
     >
