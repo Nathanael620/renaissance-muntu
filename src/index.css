@@ -119,7 +119,7 @@ body {
   content: "";
   pointer-events: none;
   transform: translateX(-180%) skewX(-22deg);
-  animation: transparence-cta-shimmer 3.6s ease-in-out infinite;
+  animation: transparence-cta-shimmer 1.8s ease-in-out infinite;
 }
 
 .btn-transparence:hover {
