@@ -90,16 +90,46 @@ body {
 }
 
 .btn-transparence {
-  background: linear-gradient(135deg, #1b4332 0%, #0d2818 100%);
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  background: linear-gradient(115deg, #0f766e 0%, #0e7490 52%, #155e75 100%);
   color: #fff;
+  box-shadow: 0 5px 18px rgba(14, 116, 144, 0.34);
   animation: transparence-cta-pulse 2.8s ease-in-out infinite;
-  transition: box-shadow 0.25s ease, transform 0.25s ease;
+  transition: box-shadow 0.25s ease, filter 0.25s ease, transform 0.25s ease;
+}
+
+.btn-transparence::before {
+  position: absolute;
+  z-index: 0;
+  top: -40%;
+  bottom: -40%;
+  left: 0;
+  width: 24%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.18) 22%,
+    rgba(255, 255, 255, 0.92) 50%,
+    rgba(255, 255, 255, 0.18) 78%,
+    transparent
+  );
+  content: "";
+  pointer-events: none;
+  transform: translateX(-180%) skewX(-22deg);
+  animation: transparence-cta-shimmer 3.6s ease-in-out infinite;
 }
 
 .btn-transparence:hover {
-  animation-play-state: paused;
-  box-shadow: 0 6px 20px rgba(27, 67, 50, 0.45);
-  transform: translateY(-2px) scale(1.02);
+  box-shadow: 0 8px 26px rgba(14, 116, 144, 0.48);
+  filter: brightness(1.1) saturate(1.08);
+  transform: translateY(-3px) scale(1.02);
+}
+
+.btn-transparence:active {
+  transform: translateY(0) scale(0.99);
 }
 
 @keyframes transparence-cta-pulse {
@@ -114,10 +144,25 @@ body {
   }
 }
 
+@keyframes transparence-cta-shimmer {
+  0%,
+  62% {
+    transform: translateX(-180%) skewX(-22deg);
+  }
+  88%,
+  100% {
+    transform: translateX(520%) skewX(-22deg);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .btn-transparence {
     animation: none;
     transition: none;
+  }
+
+  .btn-transparence::before {
+    animation: none;
   }
 }
 
