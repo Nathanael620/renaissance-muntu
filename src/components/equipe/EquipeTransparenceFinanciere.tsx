@@ -35,7 +35,7 @@ export default function EquipeTransparenceFinanciere() {
 
   /* ── Helpers de formatage ───────────────────────────────────────────────── */
 
-  function formatAmount(amount: string, currency: string): string {
+  function formatAmount(amount: number | string, currency: string): string {
     const parsed = Number(amount);
     const normalizedCurrency = (currency || "CAD").toUpperCase();
     if (!Number.isFinite(parsed)) {
@@ -49,16 +49,6 @@ export default function EquipeTransparenceFinanciere() {
     } catch {
       return `${parsed.toFixed(2)} ${normalizedCurrency}`;
     }
-  }
-
-  function formatDate(isoDate: string): string {
-    const date = new Date(isoDate);
-    if (Number.isNaN(date.getTime())) return "";
-    return new Intl.DateTimeFormat("fr-CA", {
-      day: "numeric",
-      month: "long",
-      year: "numeric",
-    }).format(date);
   }
 
   function formatSummaryAmount(
@@ -101,6 +91,14 @@ export default function EquipeTransparenceFinanciere() {
   // --- Chargement du journal des transactions ---
   useEffect(() => {
     let active = true;
+    if (filter === "expense") {
+      setTransactions([]);
+      setPagination(null);
+      setTransactionsError(null);
+      setTransactionsLoading(false);
+      return () => { active = false; };
+    }
+
     const loadTransactions = async () => {
       setTransactionsLoading(true);
       setTransactionsError(null);
@@ -139,19 +137,13 @@ export default function EquipeTransparenceFinanciere() {
     !transactionsError &&
     transactions.length === 0;
 
-  const noExpenses =
-    filter === "expense" &&
-    !transactionsLoading &&
-    !transactionsError &&
-    transactions.length === 0;
-
   /* ── Rendu ──────────────────────────────────────────────────────────────── */
 
   return (
     <section
       id="equipe-transparence-financiere"
       ref={ref}
-      className="rounded-[2rem] bg-creme-clair px-6 py-10 shadow-sm sm:px-8 lg:px-10"
+      className="scroll-mt-28 rounded-[2rem] bg-creme-clair px-6 py-10 shadow-sm sm:px-8 lg:px-10"
       aria-labelledby="equipe-transparence-financiere-title"
     >
       <div className="mx-auto max-w-[1440px]">
@@ -167,7 +159,7 @@ export default function EquipeTransparenceFinanciere() {
           </h2>
           <p className="mt-4 font-sans text-sm leading-relaxed text-anthracite/80 sm:text-base">
             {translateContent(
-              "Cette section présente les informations financières réservées aux donateurs dont l’accès a été confirmé.",
+              "Les informations financières globales sont publiques. Les données affichées sont agrégées par mois et par devise ; les informations nominatives des donateurs restent privées.",
             )}
           </p>
         </div>
@@ -231,9 +223,10 @@ export default function EquipeTransparenceFinanciere() {
                 </p>
                 <p className="mt-4 font-sans text-4xl font-bold text-anthracite">
                   {hasSummaryData
-                    ? summary.total_expenses === 0
-                      ? <span className="font-sans text-sm text-anthracite/70">{translateContent("Aucune dépense publique enregistrée.")}</span>
-                      : formatSummaryAmount(summary.total_expenses)
+                    ? summary.expense_tracking_available &&
+                      summary.total_expenses !== null
+                      ? formatSummaryAmount(summary.total_expenses)
+                      : <span className="font-sans text-sm text-anthracite/70">{translateContent("Suivi des dépenses non disponible.")}</span>
                     : translateContent("Non disponible")}
                 </p>
               </div>
@@ -252,12 +245,9 @@ export default function EquipeTransparenceFinanciere() {
                 </p>
                 <p className="mt-4 font-sans text-4xl font-bold text-anthracite">
                   {hasSummaryData
-                    ? formatSummaryAmount(
-                        summary.balance,
-                        summary.total_expenses === 0
-                          ? summary.total_revenues_by_currency
-                          : undefined,
-                      )
+                    ? summary.balance_available && summary.balance !== null
+                      ? formatSummaryAmount(summary.balance)
+                      : <span className="font-sans text-sm text-anthracite/70">{translateContent("Solde non calculable : dépenses non suivies.")}</span>
                     : translateContent("Non disponible")}
                 </p>
               </div>
@@ -340,11 +330,9 @@ export default function EquipeTransparenceFinanciere() {
             <p className="mt-4 font-sans text-xs text-anthracite/80">
               {translateContent("Chaque devise est représentée séparément ; aucune conversion ni addition entre devises n'est appliquée.")}
             </p>
-            {summary.total_expenses === 0 && (
-              <p className="mt-3 font-sans text-sm text-anthracite/70">
-                {translateContent("Aucune dépense publique enregistrée.")}
-              </p>
-            )}
+            <p className="mt-3 font-sans text-sm text-anthracite/70">
+              {translateContent("Les dépenses ne sont pas encore suivies dans les comptes publics.")}
+            </p>
           </div>
         ) : !summaryError && hasSummaryData && summary.chart_data.length === 0 ? (
           <div className="mt-12 rounded-[1.75rem] border border-dashed border-or/40 bg-creme-clair p-8 text-center">
@@ -409,7 +397,13 @@ export default function EquipeTransparenceFinanciere() {
         {/* --- Journal des transactions --- */}
         {!summaryError && (
           <div className="mt-8 rounded-[1.75rem] border border-or/25 bg-white shadow-sm overflow-hidden">
-            {transactionsLoading ? (
+            {filter === "expense" ? (
+              <div className="p-8 text-center">
+                <p role="status" className="font-sans text-sm text-anthracite/70">
+                  {translateContent("Suivi des dépenses non disponible.")}
+                </p>
+              </div>
+            ) : transactionsLoading ? (
               <div className="p-8 text-center">
                 <p role="status" className="font-sans text-sm text-anthracite/70">
                   {translateContent("Chargement du journal financier...")}
@@ -428,12 +422,6 @@ export default function EquipeTransparenceFinanciere() {
                   {translateContent("Réessayer")}
                 </button>
               </div>
-            ) : noExpenses ? (
-              <div className="p-8 text-center">
-                <p role="status" className="font-sans text-sm text-anthracite/70">
-                  {translateContent("Aucune dépense publique enregistrée.")}
-                </p>
-              </div>
             ) : isEmpty ? (
               <div className="p-8 text-center">
                 <p role="status" className="font-sans text-sm text-anthracite/70">
@@ -447,7 +435,7 @@ export default function EquipeTransparenceFinanciere() {
                   <thead>
                     <tr className="border-b border-or/10 bg-anthracite/5">
                       <th className="p-4 font-sans text-xs font-semibold uppercase tracking-wider text-anthracite">
-                        {translateContent("Nom")}
+                        {translateContent("Libellé")}
                       </th>
                       <th className="p-4 font-sans text-xs font-semibold uppercase tracking-wider text-anthracite text-right">
                         {translateContent("Montant")}
@@ -456,7 +444,7 @@ export default function EquipeTransparenceFinanciere() {
                         {translateContent("Devise")}
                       </th>
                       <th className="p-4 font-sans text-xs font-semibold uppercase tracking-wider text-anthracite">
-                        {translateContent("Date")}
+                        {translateContent("Période")}
                       </th>
                     </tr>
                   </thead>
@@ -470,7 +458,7 @@ export default function EquipeTransparenceFinanciere() {
                         )}
                       >
                         <td className="p-4 font-sans text-sm text-anthracite">
-                          {tx.name}
+                          {tx.description}
                         </td>
                         <td className="p-4 font-sans text-sm text-anthracite text-right font-medium">
                           {formatAmount(tx.amount, tx.currency)}
@@ -479,7 +467,7 @@ export default function EquipeTransparenceFinanciere() {
                           {tx.currency.toUpperCase()}
                         </td>
                         <td className="p-4 font-sans text-sm text-anthracite/80">
-                          {formatDate(tx.donated_at)}
+                          {tx.period}
                         </td>
                       </tr>
                     ))}

@@ -10,17 +10,20 @@ import { apiGet } from "./apiClient";
 /* ── Types ───────────────────────────────────────────────────────────────────── */
 
 export type FinancialTransparencyTransaction = {
-  id: number;
-  name: string;
-  amount: string;
+  id: string;
+  type: "income";
+  description: string;
+  amount: number;
   currency: string;
-  donated_at: string;
+  period: string;
 };
 
 export type FinancialTransparencySummary = {
   total_revenues: number;
-  total_expenses: number;
-  balance: number;
+  total_expenses: number | null;
+  balance: number | null;
+  expense_tracking_available: boolean;
+  balance_available: boolean;
   transaction_count: number;
   last_updated: string | null;
   chart_data: FinancialTransparencyChartPoint[];
@@ -31,8 +34,8 @@ export type FinancialTransparencySummary = {
 export type FinancialTransparencyChartPoint = {
   period: string;
   revenues: number;
-  expenses: number;
-  balance: number;
+  expenses: number | null;
+  balance: number | null;
   revenues_by_currency: Record<string, number>;
 };
 
@@ -47,12 +50,12 @@ export type PaginatedFinancialTransactions = {
 };
 
 type ApiFinancialTransparencyTransaction = {
-  id: number;
-  type: "income" | "expense";
+  id: string;
+  type: "income";
   description: string;
   amount: number;
   currency: string;
-  date: string;
+  period: string;
 };
 
 type ApiPaginatedFinancialTransactions = Omit<
@@ -64,6 +67,14 @@ type ApiPaginatedFinancialTransactions = Omit<
 
 function isNumber(value: unknown): value is number {
   return typeof value === "number" && Number.isFinite(value);
+}
+
+function isNullableNumber(value: unknown): value is number | null {
+  return value === null || isNumber(value);
+}
+
+function isPeriod(value: unknown): value is string {
+  return typeof value === "string" && /^\d{4}-(0[1-9]|1[0-2])$/.test(value);
 }
 
 function isCurrencyTotals(value: unknown): value is Record<string, number> {
@@ -82,9 +93,11 @@ function isFinancialTransparencySummary(
   const v = value as Record<string, unknown>;
   return (
     isNumber(v.total_revenues) &&
-    isNumber(v.total_expenses) &&
-    isNumber(v.balance) &&
-    typeof v.transaction_count === "number" &&
+    isNullableNumber(v.total_expenses) &&
+    isNullableNumber(v.balance) &&
+    typeof v.expense_tracking_available === "boolean" &&
+    typeof v.balance_available === "boolean" &&
+    isNumber(v.transaction_count) &&
     (typeof v.last_updated === "string" || v.last_updated === null) &&
     Array.isArray(v.chart_data) &&
     v.chart_data.every(isFinancialTransparencyChartPoint) &&
@@ -100,10 +113,10 @@ function isFinancialTransparencyChartPoint(
   if (!value || typeof value !== "object") return false;
   const v = value as Record<string, unknown>;
   return (
-    typeof v.period === "string" &&
+    isPeriod(v.period) &&
     isNumber(v.revenues) &&
-    isNumber(v.expenses) &&
-    isNumber(v.balance) &&
+    isNullableNumber(v.expenses) &&
+    isNullableNumber(v.balance) &&
     isCurrencyTotals(v.revenues_by_currency)
   );
 }
@@ -114,12 +127,12 @@ function isFinancialTransparencyTransaction(
   if (!value || typeof value !== "object") return false;
   const v = value as Record<string, unknown>;
   return (
-    typeof v.id === "number" &&
-    (v.type === "income" || v.type === "expense") &&
-    typeof v.description === "string" &&
+    typeof v.id === "string" &&
+    v.type === "income" &&
+    v.description === "Recettes agrégées" &&
     isNumber(v.amount) &&
     typeof v.currency === "string" &&
-    typeof v.date === "string"
+    isPeriod(v.period)
   );
 }
 
@@ -161,22 +174,6 @@ export async function getFinancialTransparencyTransactions(
   const params = new URLSearchParams({ filter, page: String(page) });
   const path = `/api/financial-transparency/transactions?${params.toString()}`;
   const raw = await apiGet<unknown>(path, { credentials: "include" });
-  if (isPaginatedFinancialTransactions(raw)) {
-    return {
-      current_page: raw.current_page,
-      last_page: raw.last_page,
-      per_page: raw.per_page,
-      total: raw.total,
-      next_page_url: raw.next_page_url,
-      prev_page_url: raw.prev_page_url,
-      data: raw.data.map((transaction) => ({
-        id: transaction.id,
-        name: transaction.description,
-        amount: String(transaction.amount),
-        currency: transaction.currency,
-        donated_at: transaction.date,
-      })),
-    };
-  }
+  if (isPaginatedFinancialTransactions(raw)) return raw;
   throw new Error("Réponse invalide du serveur.");
 }

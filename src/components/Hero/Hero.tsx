@@ -228,6 +228,21 @@ export default function Hero() {
                 <ArrowRight className="h-4 w-4" aria-hidden />
               </a>
             </div>
+            <div className="animate-fade-in-delay-3 mt-4 flex justify-center lg:justify-start">
+              <a
+                href="/notre-equipe#equipe-transparence-financiere"
+                onClick={(event) =>
+                  navigateTo(
+                    event,
+                    "/notre-equipe#equipe-transparence-financiere",
+                  )
+                }
+                className="btn-transparence inline-flex min-h-12 w-full max-w-[25rem] items-center justify-center gap-2 rounded-md px-6 py-3.5 font-sans text-xs font-semibold uppercase tracking-wider focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-or sm:w-auto"
+              >
+                {translateContent("Consulter la transparence financière")}
+                <ArrowRight className="h-4 w-4 shrink-0" aria-hidden />
+              </a>
+            </div>
           </div>
 
           {/* ——— Carte pilier fondateur (desktop / tablette) ——— */}

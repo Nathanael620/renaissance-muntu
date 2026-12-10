@@ -9,16 +9,16 @@ import {
   EquipeIntro,
   EquipeMembres,
   EquipePartenaires,
+  EquipeTransparenceFinanciere,
   EquipeVision,
-  DonorAccessGate,
 } from "../components/equipe";
 import { DonorAccessProvider } from "../components/equipe/DonorAccessProvider";
 
 /**
  * Page « Notre Équipe » — Pour la Renaissance du Muntu.
  * Page interne du site : header/footer globaux fournis par MainLayout.
- * Progression éditoriale : hero → introduction → membres → équipe dirigeante
- * → domaines d'engagement → vision collective → citation → CTA.
+ * Progression éditoriale : hero → introduction → membres → transparence financière
+ * → partenaires → donateurs → équipe dirigeante → domaines → vision → citation → CTA.
  */
 export default function NotreEquipe() {
   return (
@@ -36,6 +36,7 @@ export default function NotreEquipe() {
             {[
               ["equipe-intro", "Introduction"],
               ["equipe-membres", "Les membres"],
+              ["equipe-transparence-financiere", "Transparence financière"],
               ["equipe-partenaires", "Partenaires"],
               ["equipe-donateurs", "Donateurs"],
               ["equipe-direction", "Équipe dirigeante"],
@@ -43,7 +44,6 @@ export default function NotreEquipe() {
               ["equipe-vision", "Notre vision"],
               ["equipe-citation", "Citation"],
               ["equipe-cta", "Nous rejoindre"],
-              ["equipe-acces-financier", "Transparence financière"],
             ].map(([id, label]) => (
               <li key={id}>
                 <a
@@ -58,6 +58,7 @@ export default function NotreEquipe() {
         </nav>
         <EquipeIntro />
         <EquipeMembres />
+        <EquipeTransparenceFinanciere />
         <EquipePartenaires />
         <EquipeDonateurs />
         <EquipeDirection />
@@ -65,9 +66,6 @@ export default function NotreEquipe() {
         <EquipeVision />
         <EquipeCitation />
         <EquipeCTA />
-        <div id="equipe-acces-financier" className="scroll-mt-28">
-          <DonorAccessGate />
-        </div>
       </div>
     </DonorAccessProvider>
   );

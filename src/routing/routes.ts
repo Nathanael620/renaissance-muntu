@@ -138,11 +138,30 @@ export function navigateToPath(path: string, language?: Language): void {
   const { pathname, suffix } = splitSuffix(target);
   const hash = suffix.startsWith("#") ? suffix.slice(1) : "";
   if (hash) {
-    window.setTimeout(() => {
-      document.getElementById(decodeURIComponent(hash))?.scrollIntoView({
-        behavior: "smooth",
-        block: "start",
-      });
-    }, pathname === window.location.pathname ? 0 : 80);
+    const elementId = decodeSegment(hash);
+    const startedAt = window.performance.now();
+    const scrollToAnchor = () => {
+      if (
+        window.location.pathname !== pathname ||
+        decodeSegment(window.location.hash.slice(1)) !== elementId
+      ) {
+        return;
+      }
+
+      const element = document.getElementById(elementId);
+      if (element) {
+        element.scrollIntoView({
+          behavior: "smooth",
+          block: "start",
+        });
+        return;
+      }
+
+      if (window.performance.now() - startedAt < 5000) {
+        window.requestAnimationFrame(scrollToAnchor);
+      }
+    };
+
+    window.requestAnimationFrame(scrollToAnchor);
   }
 }

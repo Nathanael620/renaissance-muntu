@@ -89,6 +89,38 @@ body {
   transform: translateY(1px);
 }
 
+.btn-transparence {
+  background: linear-gradient(135deg, #1b4332 0%, #0d2818 100%);
+  color: #fff;
+  animation: transparence-cta-pulse 2.8s ease-in-out infinite;
+  transition: box-shadow 0.25s ease, transform 0.25s ease;
+}
+
+.btn-transparence:hover {
+  animation-play-state: paused;
+  box-shadow: 0 6px 20px rgba(27, 67, 50, 0.45);
+  transform: translateY(-2px) scale(1.02);
+}
+
+@keyframes transparence-cta-pulse {
+  0%,
+  100% {
+    box-shadow: 0 3px 12px rgba(27, 67, 50, 0.25);
+    transform: scale(1);
+  }
+  50% {
+    box-shadow: 0 5px 17px rgba(27, 67, 50, 0.4);
+    transform: scale(1.015);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn-transparence {
+    animation: none;
+    transition: none;
+  }
+}
+
 /* Impression : version lisible des documents (manifestes notamment) */
 @media print {
   body {
