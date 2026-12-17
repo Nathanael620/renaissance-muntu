@@ -91,7 +91,7 @@ export default function EquipeTransparenceFinanciere() {
           <p className="font-sans text-xs font-semibold uppercase tracking-[0.32em] text-vert">
             {translateContent("Transparence financière")}
           </p>
-          <div className="mt-4 flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
+          <div className="mt-4 flex flex-col gap-2 sm:flex-row sm:items-center">
             <h2
               id="equipe-transparence-financiere-title"
               className="font-serif text-3xl font-semibold uppercase tracking-wide text-vert sm:text-4xl"
@@ -102,7 +102,7 @@ export default function EquipeTransparenceFinanciere() {
               href="/donateur/acces"
               className="inline-flex min-h-11 w-fit shrink-0 items-center justify-center rounded-full bg-vert px-5 py-3 text-sm font-semibold text-white transition hover:bg-vert-fonce focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-vert"
             >
-              {translateContent("Demander un lien d’accès")}
+              {translateContent("Demander un lien d’accès pour les donateurs")}
             </a>
           </div>
         </div>
@@ -130,7 +130,7 @@ export default function EquipeTransparenceFinanciere() {
             </button>
           </article>
         ) : (
-          <div className="mt-10 grid gap-6 sm:grid-cols-2 xl:grid-cols-3">
+          <div className="mt-10 grid gap-6 sm:grid-cols-2 xl:grid-cols-4">
             <article
               key="revenues"
               className={cn(
@@ -170,6 +170,27 @@ export default function EquipeTransparenceFinanciere() {
                       summary.total_expenses !== null
                       ? formatSummaryAmount(summary.total_expenses)
                       : <span className="font-sans text-sm text-anthracite/70">{translateContent("Suivi des dépenses non disponible.")}</span>
+                    : translateContent("Non disponible")}
+                </p>
+              </div>
+            </article>
+
+            <article
+              key="balance"
+              className={cn(
+                "group rounded-[1.75rem] border border-or/25 bg-white shadow-sm transition-shadow duration-300 hover:shadow-md",
+                visible && "animate-fade-in-delay-1",
+              )}
+            >
+              <div className="p-6 md:p-7">
+                <p className="mt-2.5 font-serif text-lg font-semibold uppercase leading-snug tracking-wide text-vert">
+                  {translateContent("SOLDE")}
+                </p>
+                <p className="mt-4 font-sans text-4xl font-bold text-anthracite">
+                  {hasSummaryData
+                    ? summary.balance_available && summary.balance !== null
+                      ? formatSummaryAmount(summary.balance)
+                      : <span className="font-sans text-sm text-anthracite/70">{translateContent("Solde non calculable : dépenses non suivies.")}</span>
                     : translateContent("Non disponible")}
                 </p>
               </div>

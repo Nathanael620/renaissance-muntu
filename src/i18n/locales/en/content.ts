@@ -517,6 +517,7 @@ const content: Record<string, string> = {
     "This section presents financial information reserved for donors whose access has been confirmed.",
   "Déconnexion en cours…": "Signing out…",
   "Demander un lien d’accès": "Request an access link",
+  "Demander un lien d’accès pour les donateurs": "Request an access link for donors",
   "Demander ou retrouver mon lien d’accès": "Request or retrieve my access link",
   "Envoi en cours…": "Sending…",
   "Espace donateur": "Donor access",
