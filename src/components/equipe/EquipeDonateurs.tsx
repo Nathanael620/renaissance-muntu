@@ -77,13 +77,7 @@ export default function EquipeDonateurs() {
             <p className="col-span-full rounded-[1.75rem] border border-or/25 bg-white p-6 text-sm leading-relaxed text-anthracite/80">
               {translateContent(
                 "La liste des contributions est réservée aux donateurs dont l’accès a été confirmé.",
-              )}{" "}
-              <a
-                href="/donateur/acces"
-                className="font-semibold text-vert underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-vert"
-              >
-                {translateContent("Demander un lien d’accès")}
-              </a>
+              )}
             </p>
           )}
 

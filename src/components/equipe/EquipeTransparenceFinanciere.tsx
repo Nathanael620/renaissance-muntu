@@ -4,26 +4,11 @@ import { useFadeIn } from "../../hooks/useFadeIn";
 import { cn } from "../../utils/cn";
 import {
   type FinancialTransparencySummary,
-  type FinancialTransparencyTransaction,
-  type PaginatedFinancialTransactions,
   getFinancialTransparencySummary,
-  getFinancialTransparencyTransactions,
 } from "../../services/financialTransparencyService";
-type Filter = "all" | "income" | "expense";
 
 export default function EquipeTransparenceFinanciere() {
   const { ref, visible } = useFadeIn<HTMLElement>();
-
-  // --- État du journal des transactions ---
-  const [transactions, setTransactions] = useState<
-    FinancialTransparencyTransaction[]
-  >([]);
-  const [pagination, setPagination] = useState<PaginatedFinancialTransactions | null>(null);
-  const [transactionsLoading, setTransactionsLoading] = useState(true);
-  const [transactionsError, setTransactionsError] = useState<Error | null>(null);
-  const [filter, setFilter] = useState<Filter>("all");
-  const [page, setPage] = useState(1);
-  const [reloadTransactionsKey, setReloadTransactionsKey] = useState(0);
 
   // --- État du résumé financier ---
   const [summary, setSummary] = useState<FinancialTransparencySummary | null>(null);
@@ -88,54 +73,9 @@ export default function EquipeTransparenceFinanciere() {
     return () => { active = false; };
   }, [reloadSummaryKey]);
 
-  // --- Chargement du journal des transactions ---
-  useEffect(() => {
-    let active = true;
-    if (filter === "expense") {
-      setTransactions([]);
-      setPagination(null);
-      setTransactionsError(null);
-      setTransactionsLoading(false);
-      return () => { active = false; };
-    }
-
-    const loadTransactions = async () => {
-      setTransactionsLoading(true);
-      setTransactionsError(null);
-      try {
-        const data = await getFinancialTransparencyTransactions(filter, page);
-        if (active) {
-          setTransactions(data.data);
-          setPagination({
-            ...data,
-            current_page: data.current_page,
-            last_page: data.last_page,
-            per_page: data.per_page,
-            total: data.total,
-            next_page_url: data.next_page_url,
-            prev_page_url: data.prev_page_url,
-          });
-        }
-      } catch (err) {
-        if (active) {
-          setTransactionsError(err instanceof Error ? err : new Error("Erreur inconnue"));
-        }
-      } finally {
-        if (active) setTransactionsLoading(false);
-      }
-    };
-    loadTransactions();
-    return () => { active = false; };
-  }, [filter, page, reloadTransactionsKey]);
-
   /* ── Données dérivées ───────────────────────────────────────────────────── */
 
   const summaryCurrencies = summary?.currencies ?? [];
-
-  const isEmpty =
-    !transactionsLoading &&
-    !transactionsError &&
-    transactions.length === 0;
 
   /* ── Rendu ──────────────────────────────────────────────────────────────── */
 
@@ -147,21 +87,24 @@ export default function EquipeTransparenceFinanciere() {
       aria-labelledby="equipe-transparence-financiere-title"
     >
       <div className="mx-auto max-w-[1440px]">
-        <div className="max-w-3xl">
+        <div>
           <p className="font-sans text-xs font-semibold uppercase tracking-[0.32em] text-vert">
             {translateContent("Transparence financière")}
           </p>
-          <h2
-            id="equipe-transparence-financiere-title"
-            className="mt-4 font-serif text-3xl font-semibold uppercase tracking-wide text-vert sm:text-4xl"
-          >
-            {translateContent("TRANSPARENCE FINANCIÈRE")}
-          </h2>
-          <p className="mt-4 font-sans text-sm leading-relaxed text-anthracite/80 sm:text-base">
-            {translateContent(
-              "Les informations financières globales sont publiques. Les données affichées sont agrégées par mois et par devise ; les informations nominatives des donateurs restent privées.",
-            )}
-          </p>
+          <div className="mt-4 flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
+            <h2
+              id="equipe-transparence-financiere-title"
+              className="font-serif text-3xl font-semibold uppercase tracking-wide text-vert sm:text-4xl"
+            >
+              {translateContent("TRANSPARENCE FINANCIÈRE")}
+            </h2>
+            <a
+              href="/donateur/acces"
+              className="inline-flex min-h-11 w-fit shrink-0 items-center justify-center rounded-full bg-vert px-5 py-3 text-sm font-semibold text-white transition hover:bg-vert-fonce focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-vert"
+            >
+              {translateContent("Demander un lien d’accès")}
+            </a>
+          </div>
         </div>
 
         {/* --- Cartes de résumé --- */}
@@ -342,183 +285,6 @@ export default function EquipeTransparenceFinanciere() {
           </div>
         ) : null}
 
-        {/* --- Filtres du journal --- */}
-        {!summaryError && (
-          <div
-            className="mt-10 flex flex-wrap gap-2 sm:justify-center"
-            role="group"
-            aria-label={translateContent("Filtrer les transactions")}
-          >
-            <button
-              type="button"
-              onClick={() => { setFilter("all"); setPage(1); }}
-              aria-pressed={filter === "all"}
-              className={cn(
-                "px-4 py-2 rounded-full border font-sans text-sm transition",
-                "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-vert",
-                filter === "all"
-                  ? "border-or bg-or/10 text-vert"
-                  : "border-or/30 bg-white text-anthracite/80 hover:border-or/50",
-              )}
-            >
-              {translateContent("Toutes")}
-            </button>
-            <button
-              type="button"
-              onClick={() => { setFilter("income"); setPage(1); }}
-              aria-pressed={filter === "income"}
-              className={cn(
-                "px-4 py-2 rounded-full border font-sans text-sm transition",
-                "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-vert",
-                filter === "income"
-                  ? "border-vert bg-vert/10 text-vert"
-                  : "border-or/30 bg-white text-anthracite/80 hover:border-or/50",
-              )}
-            >
-              {translateContent("Revenus")}
-            </button>
-            <button
-              type="button"
-              onClick={() => { setFilter("expense"); setPage(1); }}
-              aria-pressed={filter === "expense"}
-              className={cn(
-                "px-4 py-2 rounded-full border font-sans text-sm transition",
-                "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-vert",
-                filter === "expense"
-                  ? "border-or bg-or/10 text-or-fonce"
-                  : "border-or/30 bg-white text-anthracite/80 hover:border-or/50",
-              )}
-            >
-              {translateContent("Dépenses")}
-            </button>
-          </div>
-        )}
-
-        {/* --- Journal des transactions --- */}
-        {!summaryError && (
-          <div className="mt-8 rounded-[1.75rem] border border-or/25 bg-white shadow-sm overflow-hidden">
-            {filter === "expense" ? (
-              <div className="p-8 text-center">
-                <p role="status" className="font-sans text-sm text-anthracite/70">
-                  {translateContent("Suivi des dépenses non disponible.")}
-                </p>
-              </div>
-            ) : transactionsLoading ? (
-              <div className="p-8 text-center">
-                <p role="status" className="font-sans text-sm text-anthracite/70">
-                  {translateContent("Chargement du journal financier...")}
-                </p>
-              </div>
-            ) : transactionsError ? (
-              <div className="p-8 flex flex-col items-center gap-4 text-center">
-                <p role="alert" className="font-sans text-sm text-anthracite/70">
-                  {translateContent("Impossible de charger le journal des transactions.")}
-                </p>
-                <button
-                  type="button"
-                  onClick={() => setReloadTransactionsKey((k) => k + 1)}
-                  className="rounded-full border border-or/40 bg-white px-5 py-2 font-sans text-sm text-vert transition hover:shadow-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-vert"
-                >
-                  {translateContent("Réessayer")}
-                </button>
-              </div>
-            ) : isEmpty ? (
-              <div className="p-8 text-center">
-                <p role="status" className="font-sans text-sm text-anthracite/70">
-                  {translateContent("Aucune transaction publique enregistrée.")}
-                </p>
-              </div>
-            ) : (
-              <>
-              <div className="overflow-x-auto">
-                <table className="w-full min-w-[600px] text-left">
-                  <thead>
-                    <tr className="border-b border-or/10 bg-anthracite/5">
-                      <th className="p-4 font-sans text-xs font-semibold uppercase tracking-wider text-anthracite">
-                        {translateContent("Libellé")}
-                      </th>
-                      <th className="p-4 font-sans text-xs font-semibold uppercase tracking-wider text-anthracite text-right">
-                        {translateContent("Montant")}
-                      </th>
-                      <th className="p-4 font-sans text-xs font-semibold uppercase tracking-wider text-anthracite">
-                        {translateContent("Devise")}
-                      </th>
-                      <th className="p-4 font-sans text-xs font-semibold uppercase tracking-wider text-anthracite">
-                        {translateContent("Période")}
-                      </th>
-                    </tr>
-                  </thead>
-                  <tbody className="divide-y divide-or/10">
-                    {transactions.map((tx) => (
-                      <tr
-                        key={tx.id}
-                        className={cn(
-                          "group hover:bg-or/5 transition-colors",
-                          visible && "animate-fade-in-delay-1",
-                        )}
-                      >
-                        <td className="p-4 font-sans text-sm text-anthracite">
-                          {tx.description}
-                        </td>
-                        <td className="p-4 font-sans text-sm text-anthracite text-right font-medium">
-                          {formatAmount(tx.amount, tx.currency)}
-                        </td>
-                        <td className="p-4 font-sans text-xs text-anthracite/80 uppercase tracking-[0.1em]">
-                          {tx.currency.toUpperCase()}
-                        </td>
-                        <td className="p-4 font-sans text-sm text-anthracite/80">
-                          {tx.period}
-                        </td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
-                {/* Pagination */}
-                {pagination && pagination.last_page > 1 ? (
-                  <div className="p-4 border-t border-or/10 bg-anthracite/5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-                    <div className="font-sans text-sm text-anthracite/70">
-                      {translateContent("Page")} {pagination.current_page} {translateContent("sur")} {pagination.last_page}
-                      <span className="ml-2">— {pagination.total} {translateContent("transactions")}</span>
-                    </div>
-                    <div className="flex items-center gap-2">
-                      <button
-                        type="button"
-                        onClick={() => setPage((current) => Math.max(1, current - 1))}
-                        disabled={pagination.current_page <= 1}
-                        className={cn(
-                          "px-3 py-1.5 rounded-md border font-sans text-sm transition",
-                          "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-vert",
-                          pagination.current_page <= 1
-                            ? "border-or/20 text-anthracite/30 bg-white cursor-not-allowed"
-                            : "border-or bg-or/10 text-vert hover:bg-or/20",
-                        )}
-                        aria-label={translateContent("Page précédente")}
-                      >
-                        {translateContent("Précédente")}
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() => setPage((current) => Math.min(pagination.last_page, current + 1))}
-                        disabled={pagination.current_page >= pagination.last_page}
-                        className={cn(
-                          "px-3 py-1.5 rounded-md border font-sans text-sm transition",
-                          "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-vert",
-                          pagination.current_page >= pagination.last_page
-                            ? "border-or/20 text-anthracite/30 bg-white cursor-not-allowed"
-                            : "border-or bg-or/10 text-vert hover:bg-or/20",
-                        )}
-                        aria-label={translateContent("Page suivante")}
-                      >
-                        {translateContent("Suivante")}
-                      </button>
-                    </div>
-                  </div>
-                ) : null}
-              </>
-            )}
-          </div>
-        )}
       </div>
     </section>
   );
