@@ -130,7 +130,7 @@ export default function EquipeTransparenceFinanciere() {
             </button>
           </article>
         ) : (
-          <div className="mt-10 grid gap-6 sm:grid-cols-2 xl:grid-cols-4">
+          <div className="mt-10 grid gap-6 sm:grid-cols-2 xl:grid-cols-3">
             <article
               key="revenues"
               className={cn(
@@ -170,27 +170,6 @@ export default function EquipeTransparenceFinanciere() {
                       summary.total_expenses !== null
                       ? formatSummaryAmount(summary.total_expenses)
                       : <span className="font-sans text-sm text-anthracite/70">{translateContent("Suivi des dépenses non disponible.")}</span>
-                    : translateContent("Non disponible")}
-                </p>
-              </div>
-            </article>
-
-            <article
-              key="balance"
-              className={cn(
-                "group rounded-[1.75rem] border border-or/25 bg-white shadow-sm transition-shadow duration-300 hover:shadow-md",
-                visible && "animate-fade-in-delay-1",
-              )}
-            >
-              <div className="p-6 md:p-7">
-                <p className="mt-2.5 font-serif text-lg font-semibold uppercase leading-snug tracking-wide text-vert">
-                  {translateContent("SOLDE")}
-                </p>
-                <p className="mt-4 font-sans text-4xl font-bold text-anthracite">
-                  {hasSummaryData
-                    ? summary.balance_available && summary.balance !== null
-                      ? formatSummaryAmount(summary.balance)
-                      : <span className="font-sans text-sm text-anthracite/70">{translateContent("Solde non calculable : dépenses non suivies.")}</span>
                     : translateContent("Non disponible")}
                 </p>
               </div>
@@ -270,12 +249,6 @@ export default function EquipeTransparenceFinanciere() {
                 );
               })}
             </div>
-            <p className="mt-4 font-sans text-xs text-anthracite/80">
-              {translateContent("Chaque devise est représentée séparément ; aucune conversion ni addition entre devises n'est appliquée.")}
-            </p>
-            <p className="mt-3 font-sans text-sm text-anthracite/70">
-              {translateContent("Les dépenses ne sont pas encore suivies dans les comptes publics.")}
-            </p>
           </div>
         ) : !summaryError && hasSummaryData && summary.chart_data.length === 0 ? (
           <div className="mt-12 rounded-[1.75rem] border border-dashed border-or/40 bg-creme-clair p-8 text-center">
