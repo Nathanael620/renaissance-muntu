@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import { translateContent } from "../../i18n/translateContent";
 import { useFadeIn } from "../../hooks/useFadeIn";
 import { cn } from "../../utils/cn";
-import { getDemoExpenseChartData } from "../../services/expenseService";
+import { getDemoTransparencyExpense } from "../../services/expenseService";
 import {
   type FinancialTransparencySummary,
   getFinancialTransparencySummary,
@@ -77,7 +77,10 @@ export default function EquipeTransparenceFinanciere() {
   /* ── Données dérivées ───────────────────────────────────────────────────── */
 
   const summaryCurrencies = summary?.currencies ?? [];
-  const demoExpenseChart = useMemo(() => getDemoExpenseChartData(), []);
+  const demoTransparencyExpense = useMemo(
+    () => getDemoTransparencyExpense(),
+    [],
+  );
 
   /* ── Rendu ──────────────────────────────────────────────────────────────── */
 
@@ -93,7 +96,7 @@ export default function EquipeTransparenceFinanciere() {
           <p className="font-sans text-xs font-semibold uppercase tracking-[0.32em] text-vert">
             {translateContent("Transparence financière")}
           </p>
-          <div className="mt-4 flex flex-col items-start gap-3 lg:flex-row lg:items-center lg:justify-between lg:gap-6">
+          <div className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-3">
             <h2
               id="equipe-transparence-financiere-title"
               className="font-serif text-3xl font-semibold uppercase tracking-wide text-vert sm:text-4xl"
@@ -220,14 +223,16 @@ export default function EquipeTransparenceFinanciere() {
         )}
 
         {/* --- Graphique --- */}
-        {!summaryError && hasSummaryData &&
-        (summary.chart_data.length > 0 || demoExpenseChart.periods.length > 0) ? (
+        {!summaryError && hasSummaryData ? (
           <div className="mt-12 rounded-[1.75rem] border border-or/25 bg-white p-5 shadow-sm sm:p-8">
             <h3 className="mb-5 font-serif text-xl font-semibold uppercase tracking-wide text-vert">
               {translateContent("Évolution financière")}
             </h3>
             <p className="mb-5 rounded-xl border border-or/50 bg-[#fff5e6] p-4 font-sans text-sm font-semibold leading-relaxed text-[#704b16]">
-              {translateContent("Données de démonstration — ces dépenses ne représentent pas des opérations financières réelles.")}
+              {translateContent("La dépense de 625 $ CA est une donnée de démonstration et ne correspond pas à une dépense réelle.")}
+            </p>
+            <p className="mb-5 font-sans text-sm leading-relaxed text-anthracite/80">
+              {translateContent("Le solde simulé soustrait cette dépense fictive des revenus réels; il ne représente pas le solde officiel de l’organisation.")}
             </p>
             <div className="mb-6 flex flex-wrap gap-x-5 gap-y-3" aria-label={translateContent("Légende")}>
               <span className="inline-flex items-center gap-2 font-sans text-sm text-anthracite">
@@ -236,135 +241,162 @@ export default function EquipeTransparenceFinanciere() {
               </span>
               <span className="inline-flex items-center gap-2 font-sans text-sm text-anthracite">
                 <span className="h-3 w-3 rounded-sm bg-or" aria-hidden="true" />
-                {translateContent("Dépenses de démonstration — payées")}
+                {translateContent("Dépense de démonstration")}
               </span>
               <span className="inline-flex items-center gap-2 font-sans text-sm text-anthracite">
-                <span className="h-3 w-3 rounded-sm bg-[#8b6914]" aria-hidden="true" />
-                {translateContent("Dépenses de démonstration — approuvées, non payées")}
+                <span className="h-3 w-3 rounded-sm bg-[#a33b32]" aria-hidden="true" />
+                {translateContent("Solde simulé — non officiel")}
               </span>
             </div>
-            <div className="space-y-6" role="group" aria-label={translateContent("Revenus réels et dépenses de démonstration par devise et par mois")}>
+            <div className="space-y-6" role="group" aria-label={translateContent("Revenus réels, dépense de démonstration et solde simulé par devise")}>
               {[...new Set([
                 ...summaryCurrencies,
-                ...demoExpenseChart.periods.map((item) => item.currency),
+                ...(demoTransparencyExpense ? [demoTransparencyExpense.currency] : []),
               ])].sort().map((currency) => {
-                const demoPeriods = new Map(
-                  demoExpenseChart.periods
-                    .filter((item) => item.currency === currency)
-                    .map((item) => [item.period, item]),
+                const revenueKey = Object.keys(summary.total_revenues_by_currency).find(
+                  (key) => key.toUpperCase() === currency.toUpperCase(),
                 );
-                const periods = [...new Set([
-                  ...summary.chart_data.map((point) => point.period),
-                  ...demoPeriods.keys(),
-                ])].sort();
-                const rows = periods.map((period) => {
-                  const apiPoint = summary.chart_data.find((point) => point.period === period);
-                  const demoPoint = demoPeriods.get(period);
-                  const revenue = apiPoint &&
-                    Object.prototype.hasOwnProperty.call(apiPoint.revenues_by_currency, currency)
-                    ? apiPoint.revenues_by_currency[currency]
-                    : null;
-                  return {
-                    period,
-                    revenue,
-                    paid: demoPoint?.paid ?? null,
-                    approvedUnpaid: demoPoint?.approved_unpaid ?? null,
-                  };
-                });
-                const maxAmount = Math.max(
-                  1,
-                  ...rows.flatMap((row) =>
-                    [row.revenue, row.paid, row.approvedUnpaid]
-                      .filter((amount): amount is number => amount !== null)
-                      .map((amount) => Math.abs(amount)),
-                  ),
-                );
+                const revenue = revenueKey
+                  ? summary.total_revenues_by_currency[revenueKey]
+                  : null;
+                const demoExpense = demoTransparencyExpense &&
+                  demoTransparencyExpense.currency.toUpperCase() === currency.toUpperCase()
+                  ? demoTransparencyExpense.amount
+                  : null;
+                const simulatedBalance = revenue !== null && demoExpense !== null
+                  ? revenue - demoExpense
+                  : null;
                 const series = [
                   {
                     key: "revenue",
-                    label: translateContent("Revenus réels — données de l’API"),
-                    color: "bg-vert",
-                    value: (row: (typeof rows)[number]) => row.revenue,
+                    label: translateContent("Dons réels"),
+                    amount: revenue,
+                    color: "#315b40",
+                    x: 150,
                   },
                   {
-                    key: "paid",
-                    label: translateContent("Dépenses de démonstration — payées"),
-                    color: "bg-or",
-                    value: (row: (typeof rows)[number]) => row.paid,
+                    key: "expense",
+                    label: translateContent("Dépense de démonstration"),
+                    amount: demoExpense,
+                    color: "#e49a32",
+                    x: 280,
                   },
                   {
-                    key: "approved",
-                    label: translateContent("Dépenses de démonstration — approuvées, non payées"),
-                    color: "bg-[#8b6914]",
-                    value: (row: (typeof rows)[number]) => row.approvedUnpaid,
+                    key: "balance",
+                    label: translateContent("Solde simulé"),
+                    amount: simulatedBalance,
+                    color: "#a33b32",
+                    x: 410,
                   },
                 ];
+                const availableAmounts = series.flatMap((item) =>
+                  item.amount === null ? [] : [item.amount],
+                );
+                const minimum = Math.min(0, ...availableAmounts);
+                const maximum = Math.max(0, ...availableAmounts);
+                const padding = Math.max((maximum - minimum) * 0.1, 1);
+                const axisMinimum = minimum - padding;
+                const axisMaximum = maximum + padding;
+                const chartTop = 28;
+                const chartBottom = 220;
+                const chartHeight = chartBottom - chartTop;
+                const yForAmount = (amount: number) =>
+                  chartTop + ((axisMaximum - amount) / (axisMaximum - axisMinimum)) * chartHeight;
+                const zeroY = yForAmount(0);
+                const ticks = Array.from({ length: 5 }, (_, index) =>
+                  axisMinimum + ((axisMaximum - axisMinimum) * index) / 4,
+                );
                 return (
                   <section key={currency} className="rounded-2xl border border-or/20 bg-creme-clair p-4 sm:p-5" aria-label={currency}>
                     <h4 className="mb-4 font-sans text-sm font-bold uppercase tracking-wide text-anthracite">
                       {translateContent("Devise")} — {currency.toUpperCase()}
                     </h4>
-                    {rows.length === 0 ? (
-                      <p className="text-sm text-anthracite/75">
-                        {translateContent("Aucune donnée chronologique disponible pour cette devise.")}
+                    {availableAmounts.length === 0 ? (
+                      <p className="text-sm text-anthracite/75" role="status">
+                        {translateContent("Aucune donnée disponible pour cette devise.")}
                       </p>
                     ) : (
-                      <div className="space-y-5">
-                        {series.map((item) => {
-                          const hasData = rows.some((row) => item.value(row) !== null);
-                          return (
-                            <div key={item.key}>
-                              <h5 className="mb-2 font-sans text-xs font-semibold leading-relaxed text-anthracite">
-                                {item.label}
-                              </h5>
-                              {!hasData ? (
-                                <p className="text-xs text-anthracite/65">
-                                  {translateContent("Aucune donnée pour cette série dans cette devise.")}
-                                </p>
-                              ) : (
-                                <div className="space-y-2">
-                                  {rows.map((row) => {
-                                    const amount = item.value(row);
-                                    const width = amount === null
-                                      ? "0%"
-                                      : `${(Math.abs(amount) / maxAmount) * 100}%`;
-                                    return (
-                                      <div
-                                        key={`${currency}-${item.key}-${row.period}`}
-                                        className="grid grid-cols-[3.5rem_minmax(0,1fr)_auto] items-center gap-2 sm:grid-cols-[5rem_minmax(0,1fr)_auto] sm:gap-3"
-                                        title={`${row.period}: ${amount === null ? "—" : formatAmount(amount, currency)}`}
-                                      >
-                                        <span className="font-sans text-xs text-anthracite/80">{row.period}</span>
-                                        <span className="h-2.5 overflow-hidden rounded-full bg-[#ece8df]" aria-hidden="true">
-                                          {amount !== null && amount > 0 && (
-                                            <span className={`block h-full rounded-full ${item.color}`} style={{ width }} />
-                                          )}
-                                        </span>
-                                        <span className="whitespace-nowrap text-right font-sans text-xs text-anthracite/80">
-                                          {amount === null ? "—" : formatAmount(amount, currency)}
-                                        </span>
-                                      </div>
-                                    );
-                                  })}
-                                </div>
-                              )}
-                            </div>
-                          );
-                        })}
+                      <div className="overflow-x-auto">
+                        <svg
+                          viewBox="0 0 500 280"
+                          className="h-auto min-w-[440px] w-full"
+                          role="img"
+                          aria-label={`${translateContent("Graphique vertical des dons réels, de la dépense de démonstration et du solde simulé")}, ${currency.toUpperCase()}`}
+                        >
+                          {ticks.map((tick, index) => {
+                            const y = yForAmount(tick);
+                            return (
+                              <g key={`tick-${index}`}>
+                                <line
+                                  x1="96"
+                                  x2="472"
+                                  y1={y}
+                                  y2={y}
+                                  stroke={Math.abs(tick) < 0.000001 ? "#657064" : "#d9d4c8"}
+                                  strokeWidth={Math.abs(tick) < 0.000001 ? 1.5 : 1}
+                                />
+                                <text
+                                  x="88"
+                                  y={y + 4}
+                                  textAnchor="end"
+                                  fontSize="10"
+                                  fill="#4d504a"
+                                >
+                                  {formatAmount(tick, currency)}
+                                </text>
+                              </g>
+                            );
+                          })}
+                          {series.map((item) => {
+                            if (item.amount === null) return null;
+                            const valueY = yForAmount(item.amount);
+                            const barY = Math.min(zeroY, valueY);
+                            const barHeight = Math.max(Math.abs(zeroY - valueY), 2);
+                            const valueLabelY = item.amount < 0
+                              ? Math.min(valueY + 17, 246)
+                              : Math.max(valueY - 8, 16);
+                            return (
+                              <g key={item.key}>
+                                <rect
+                                  x={item.x - 27}
+                                  y={barY}
+                                  width="54"
+                                  height={barHeight}
+                                  rx="5"
+                                  fill={item.color}
+                                />
+                                <text
+                                  x={item.x}
+                                  y={valueLabelY}
+                                  textAnchor="middle"
+                                  fontSize="11"
+                                  fontWeight="700"
+                                  fill="#292a26"
+                                >
+                                  {formatAmount(item.amount, currency)}
+                                </text>
+                                <text
+                                  x={item.x}
+                                  y="270"
+                                  textAnchor="middle"
+                                  fontSize="11"
+                                  fontWeight="600"
+                                  fill="#292a26"
+                                >
+                                  {item.label}
+                                </text>
+                              </g>
+                            );
+                          })}
+                        </svg>
                       </div>
                     )}
                   </section>
                 );
               })}
             </div>
-            {demoExpenseChart.withoutDate > 0 && (
-              <p className="mt-5 rounded-xl bg-creme-clair p-4 font-sans text-sm leading-relaxed text-anthracite/80">
-                {translateContent("Dépenses de démonstration sans date exploitable non positionnées sur le graphique :")}{" "}
-                <strong>{demoExpenseChart.withoutDate}</strong>
-              </p>
-            )}
             <p className="mt-4 font-sans text-xs leading-relaxed text-anthracite/70">
-              {translateContent("Les dépenses de démonstration sont exclues des revenus, soldes et indicateurs financiers officiels, qui proviennent uniquement de l’API.")}
+              {translateContent("Les cartes et indicateurs financiers officiels restent alimentés uniquement par l’API; seule cette simulation utilise la dépense de démonstration.")}
             </p>
           </div>
         ) : !summaryError && hasSummaryData ? (

@@ -62,18 +62,6 @@ export type ExpenseFinancialPosition = {
   forecast_balance: number;
 };
 
-export type DemoExpensePeriodTotal = {
-  period: string;
-  currency: string;
-  paid: number | null;
-  approved_unpaid: number | null;
-};
-
-export type DemoExpenseChartData = {
-  periods: DemoExpensePeriodTotal[];
-  withoutDate: number;
-};
-
 export function formatExpenseAmount(amount: number, currency: string): string {
   try {
     return new Intl.NumberFormat("fr-CA", {
@@ -236,52 +224,11 @@ export function listDemoExpenses(): Expense[] {
   return demoExpenses.map(cloneExpense);
 }
 
-export function getDemoExpenseChartData(
-  expenses: Expense[] = listDemoExpenses(),
-): DemoExpenseChartData {
-  const totals = new Map<string, DemoExpensePeriodTotal>();
-  let withoutDate = 0;
-
-  for (const expense of expenses) {
-    const date = expense.expense_date;
-    const parsedDate = date && /^\d{4}-\d{2}-\d{2}$/.test(date)
-      ? new Date(`${date}T00:00:00.000Z`)
-      : null;
-    const hasValidDate = Boolean(
-      date &&
-      parsedDate &&
-      !Number.isNaN(parsedDate.getTime()) &&
-      parsedDate.toISOString().slice(0, 10) === date
-    );
-    if (!hasValidDate) withoutDate += 1;
-
-    if (expense.status !== "paid" && expense.status !== "approved") continue;
-    if (!hasValidDate) continue;
-
-    if (!date) continue;
-    const period = date.slice(0, 7);
-    const key = `${expense.currency}:${period}`;
-    const total = totals.get(key) ?? {
-      period,
-      currency: expense.currency,
-      paid: null,
-      approved_unpaid: null,
-    };
-    if (expense.status === "paid") {
-      total.paid = (total.paid ?? 0) + expense.amount;
-    } else {
-      total.approved_unpaid = (total.approved_unpaid ?? 0) + expense.amount;
-    }
-    totals.set(key, total);
-  }
-
-  return {
-    periods: [...totals.values()].sort((left, right) =>
-      left.currency.localeCompare(right.currency) ||
-      left.period.localeCompare(right.period)
-    ),
-    withoutDate,
-  };
+export function getDemoTransparencyExpense(): Expense | null {
+  const expense = demoExpenses.find(
+    (item) => item.id === "demo-expense-site-development",
+  );
+  return expense ? cloneExpense(expense) : null;
 }
 
 export function createDemoExpense(

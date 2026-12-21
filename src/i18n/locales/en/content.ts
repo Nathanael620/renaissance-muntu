@@ -521,6 +521,22 @@ const content: Record<string, string> = {
   "Demander ou retrouver mon lien d’accès": "Request or retrieve my access link",
   "Données de démonstration — ces dépenses ne représentent pas des opérations financières réelles.":
     "Demo data — these expenses do not represent real financial operations.",
+  "La dépense de 625 $ CA est une donnée de démonstration et ne correspond pas à une dépense réelle.":
+    "The CAD 625 expense is demo data and does not correspond to a real expense.",
+  "Le solde simulé soustrait cette dépense fictive des revenus réels; il ne représente pas le solde officiel de l’organisation.":
+    "The simulated balance subtracts this fictitious expense from real revenue; it is not the organization’s official balance.",
+  "Les cartes et indicateurs financiers officiels restent alimentés uniquement par l’API; seule cette simulation utilise la dépense de démonstration.":
+    "Official financial cards and indicators continue to use API data only; only this simulation uses the demo expense.",
+  "Aucune donnée disponible pour cette devise.":
+    "No data is available for this currency.",
+  "Revenus réels, dépense de démonstration et solde simulé par devise":
+    "Real revenue, demo expense and simulated balance by currency",
+  "Graphique vertical des dons réels, de la dépense de démonstration et du solde simulé":
+    "Vertical chart of real donations, the demo expense and the simulated balance",
+  "Dons réels": "Real donations",
+  "Dépense de démonstration": "Demo expense",
+  "Solde simulé": "Simulated balance",
+  "Solde simulé — non officiel": "Simulated balance — unofficial",
   "Dépenses payées": "Paid expenses",
   "Dépenses de démonstration — payées": "Demo expenses — marked paid",
   "Dépenses de démonstration — approuvées, non payées":
