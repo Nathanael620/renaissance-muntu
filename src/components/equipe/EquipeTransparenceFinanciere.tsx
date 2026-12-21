@@ -100,7 +100,7 @@ export default function EquipeTransparenceFinanciere() {
             </h2>
             <a
               href="/donateur/acces"
-              className="inline-flex min-h-11 w-fit shrink-0 items-center justify-center rounded-full bg-vert px-5 py-3 text-sm font-semibold text-white transition hover:bg-vert-fonce focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-vert"
+              className="inline-flex min-h-11 w-fit shrink-0 items-center justify-center rounded-full bg-vert px-5 py-3 text-base font-semibold text-white transition hover:bg-vert-fonce focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-vert"
             >
               {translateContent("Demander un lien d’accès pour les donateurs")}
             </a>
