@@ -81,6 +81,46 @@ export default function EquipeTransparenceFinanciere() {
     () => getDemoTransparencyExpense(),
     [],
   );
+  const cadRevenueKey = Object.keys(summary?.total_revenues_by_currency ?? {}).find(
+    (currency) => currency.toUpperCase() === "CAD",
+  );
+  const cadRevenue = cadRevenueKey
+    ? summary?.total_revenues_by_currency[cadRevenueKey] ?? null
+    : null;
+  const simulatedCadBalance =
+    cadRevenue !== null && demoTransparencyExpense?.currency === "CAD"
+      ? cadRevenue - demoTransparencyExpense.amount
+      : null;
+  const expensesCardValue = (() => {
+    if (!hasSummaryData) return translateContent("Non disponible");
+    if (summary.expense_tracking_available && summary.total_expenses !== null) {
+      return formatSummaryAmount(summary.total_expenses);
+    }
+    if (!demoTransparencyExpense) return translateContent("Non disponible");
+    return (
+      <>
+        {formatAmount(demoTransparencyExpense.amount, demoTransparencyExpense.currency)}
+        <span className="mt-2 block font-sans text-xs font-normal text-anthracite/70">
+          {translateContent("Valeur simulée")}
+        </span>
+      </>
+    );
+  })();
+  const balanceCardValue = (() => {
+    if (!hasSummaryData) return translateContent("Non disponible");
+    if (summary.balance_available && summary.balance !== null) {
+      return formatSummaryAmount(summary.balance);
+    }
+    if (simulatedCadBalance === null) return translateContent("Non disponible");
+    return (
+      <>
+        {formatAmount(simulatedCadBalance, "CAD")}
+        <span className="mt-2 block font-sans text-xs font-normal text-anthracite/70">
+          {translateContent("Valeur simulée")}
+        </span>
+      </>
+    );
+  })();
 
   /* ── Rendu ──────────────────────────────────────────────────────────────── */
 
@@ -170,14 +210,7 @@ export default function EquipeTransparenceFinanciere() {
                   {translateContent("DÉPENSES")}
                 </p>
                 <p className="mt-4 font-sans text-4xl font-bold text-anthracite">
-                  {hasSummaryData
-                    ? summary.expense_tracking_available &&
-                      summary.total_expenses !== null
-                      ? formatSummaryAmount(
-                          summary.total_expenses,
-                        )
-                      : <span className="font-sans text-sm text-anthracite/70">{translateContent("Suivi des dépenses non disponible.")}</span>
-                    : translateContent("Non disponible")}
+                  {expensesCardValue}
                 </p>
               </div>
             </article>
@@ -194,11 +227,7 @@ export default function EquipeTransparenceFinanciere() {
                   {translateContent("SOLDE")}
                 </p>
                 <p className="mt-4 font-sans text-4xl font-bold text-anthracite">
-                  {hasSummaryData
-                    ? summary.balance_available && summary.balance !== null
-                      ? formatSummaryAmount(summary.balance)
-                      : <span className="font-sans text-sm text-anthracite/70">{translateContent("Solde non calculable : dépenses non suivies.")}</span>
-                    : translateContent("Non disponible")}
+                  {balanceCardValue}
                 </p>
               </div>
             </article>
@@ -223,172 +252,89 @@ export default function EquipeTransparenceFinanciere() {
         )}
 
         {/* --- Graphique --- */}
-        {!summaryError && hasSummaryData ? (
-          <div className="mt-12 rounded-[1.75rem] border border-or/25 bg-white p-5 shadow-sm sm:p-8">
-            <h3 className="mb-5 font-serif text-xl font-semibold uppercase tracking-wide text-vert">
+        {!summaryError && hasSummaryData &&
+        (summary.chart_data.length > 0 || demoTransparencyExpense) ? (
+          <div className="mt-12 rounded-[1.75rem] border border-or/25 bg-white shadow-sm p-6 sm:p-8">
+            <h3 className="mb-6 font-serif text-xl font-semibold uppercase tracking-wide text-vert">
               {translateContent("Évolution financière")}
             </h3>
             <p className="mb-5 rounded-xl border border-or/50 bg-[#fff5e6] p-4 font-sans text-sm font-semibold leading-relaxed text-[#704b16]">
-              {translateContent("La dépense de 625 $ CA est une donnée de démonstration et ne correspond pas à une dépense réelle.")}
-            </p>
-            <p className="mb-5 font-sans text-sm leading-relaxed text-anthracite/80">
-              {translateContent("Le solde simulé soustrait cette dépense fictive des revenus réels; il ne représente pas le solde officiel de l’organisation.")}
+              {translateContent("La dépense affichée est une simulation et ne correspond pas à une opération réelle.")}
             </p>
             <div className="mb-6 flex flex-wrap gap-x-5 gap-y-3" aria-label={translateContent("Légende")}>
               <span className="inline-flex items-center gap-2 font-sans text-sm text-anthracite">
                 <span className="h-3 w-3 rounded-sm bg-vert" aria-hidden="true" />
-                {translateContent("Revenus réels — données de l’API")}
+                {translateContent("Dons")}
               </span>
               <span className="inline-flex items-center gap-2 font-sans text-sm text-anthracite">
                 <span className="h-3 w-3 rounded-sm bg-or" aria-hidden="true" />
-                {translateContent("Dépense de démonstration")}
-              </span>
-              <span className="inline-flex items-center gap-2 font-sans text-sm text-anthracite">
-                <span className="h-3 w-3 rounded-sm bg-[#a33b32]" aria-hidden="true" />
-                {translateContent("Solde simulé — non officiel")}
+                {translateContent("Dépense")}
               </span>
             </div>
-            <div className="space-y-6" role="group" aria-label={translateContent("Revenus réels, dépense de démonstration et solde simulé par devise")}>
+            <div className="space-y-6" role="group" aria-label={translateContent("Dons et dépenses par devise et par période")}>
               {[...new Set([
                 ...summaryCurrencies,
                 ...(demoTransparencyExpense ? [demoTransparencyExpense.currency] : []),
               ])].sort().map((currency) => {
-                const revenueKey = Object.keys(summary.total_revenues_by_currency).find(
-                  (key) => key.toUpperCase() === currency.toUpperCase(),
-                );
-                const revenue = revenueKey
-                  ? summary.total_revenues_by_currency[revenueKey]
-                  : null;
                 const demoExpense = demoTransparencyExpense &&
                   demoTransparencyExpense.currency.toUpperCase() === currency.toUpperCase()
                   ? demoTransparencyExpense.amount
                   : null;
-                const simulatedBalance = revenue !== null && demoExpense !== null
-                  ? revenue - demoExpense
-                  : null;
-                const series = [
-                  {
-                    key: "revenue",
-                    label: translateContent("Dons réels"),
-                    amount: revenue,
-                    color: "#315b40",
-                    x: 150,
-                  },
-                  {
-                    key: "expense",
-                    label: translateContent("Dépense de démonstration"),
+                const points = summary.chart_data.map((point) => ({
+                  key: `${point.period}-${currency}`,
+                  label: point.period,
+                  amount: point.revenues_by_currency[currency] ?? 0,
+                  color: "bg-vert",
+                  title: `${point.period}: ${formatAmount(String(point.revenues_by_currency[currency] ?? 0), currency)}`,
+                }));
+                if (demoExpense !== null) {
+                  points.push({
+                    key: `expense-${currency}`,
+                    label: translateContent("Dépense"),
                     amount: demoExpense,
-                    color: "#e49a32",
-                    x: 280,
-                  },
-                  {
-                    key: "balance",
-                    label: translateContent("Solde simulé"),
-                    amount: simulatedBalance,
-                    color: "#a33b32",
-                    x: 410,
-                  },
-                ];
-                const availableAmounts = series.flatMap((item) =>
-                  item.amount === null ? [] : [item.amount],
-                );
-                const minimum = Math.min(0, ...availableAmounts);
-                const maximum = Math.max(0, ...availableAmounts);
-                const padding = Math.max((maximum - minimum) * 0.1, 1);
-                const axisMinimum = minimum - padding;
-                const axisMaximum = maximum + padding;
-                const chartTop = 28;
-                const chartBottom = 220;
-                const chartHeight = chartBottom - chartTop;
-                const yForAmount = (amount: number) =>
-                  chartTop + ((axisMaximum - amount) / (axisMaximum - axisMinimum)) * chartHeight;
-                const zeroY = yForAmount(0);
-                const ticks = Array.from({ length: 5 }, (_, index) =>
-                  axisMinimum + ((axisMaximum - axisMinimum) * index) / 4,
-                );
+                    color: "bg-or",
+                    title: `${translateContent("Dépense")}: ${formatAmount(demoExpense, currency)}`,
+                  });
+                }
+                const maxAmount = Math.max(1, ...points.map((point) => point.amount));
                 return (
                   <section key={currency} className="rounded-2xl border border-or/20 bg-creme-clair p-4 sm:p-5" aria-label={currency}>
                     <h4 className="mb-4 font-sans text-sm font-bold uppercase tracking-wide text-anthracite">
                       {translateContent("Devise")} — {currency.toUpperCase()}
                     </h4>
-                    {availableAmounts.length === 0 ? (
+                    {points.length === 0 ? (
                       <p className="text-sm text-anthracite/75" role="status">
                         {translateContent("Aucune donnée disponible pour cette devise.")}
                       </p>
                     ) : (
-                      <div className="overflow-x-auto">
-                        <svg
-                          viewBox="0 0 500 280"
-                          className="h-auto min-w-[440px] w-full"
-                          role="img"
-                          aria-label={`${translateContent("Graphique vertical des dons réels, de la dépense de démonstration et du solde simulé")}, ${currency.toUpperCase()}`}
-                        >
-                          {ticks.map((tick, index) => {
-                            const y = yForAmount(tick);
-                            return (
-                              <g key={`tick-${index}`}>
-                                <line
-                                  x1="96"
-                                  x2="472"
-                                  y1={y}
-                                  y2={y}
-                                  stroke={Math.abs(tick) < 0.000001 ? "#657064" : "#d9d4c8"}
-                                  strokeWidth={Math.abs(tick) < 0.000001 ? 1.5 : 1}
+                      <div className="flex h-64 items-end gap-3 overflow-x-auto pb-2">
+                        {points.map((point) => {
+                          const barHeight = point.amount > 0
+                            ? (point.amount / maxAmount) * 100
+                            : 0;
+                          return (
+                            <div
+                              key={point.key}
+                              className="flex h-full min-w-16 flex-col items-center justify-end gap-2"
+                              title={point.title}
+                            >
+                              <div className="flex h-full w-10 items-end">
+                                <div
+                                  role="img"
+                                  aria-label={point.title}
+                                  className={`w-full rounded-t-md ${point.color} transition-all duration-300`}
+                                  style={{ height: `${barHeight}%` }}
                                 />
-                                <text
-                                  x="88"
-                                  y={y + 4}
-                                  textAnchor="end"
-                                  fontSize="10"
-                                  fill="#4d504a"
-                                >
-                                  {formatAmount(tick, currency)}
-                                </text>
-                              </g>
-                            );
-                          })}
-                          {series.map((item) => {
-                            if (item.amount === null) return null;
-                            const valueY = yForAmount(item.amount);
-                            const barY = Math.min(zeroY, valueY);
-                            const barHeight = Math.max(Math.abs(zeroY - valueY), 2);
-                            const valueLabelY = item.amount < 0
-                              ? Math.min(valueY + 17, 246)
-                              : Math.max(valueY - 8, 16);
-                            return (
-                              <g key={item.key}>
-                                <rect
-                                  x={item.x - 27}
-                                  y={barY}
-                                  width="54"
-                                  height={barHeight}
-                                  rx="5"
-                                  fill={item.color}
-                                />
-                                <text
-                                  x={item.x}
-                                  y={valueLabelY}
-                                  textAnchor="middle"
-                                  fontSize="11"
-                                  fontWeight="700"
-                                  fill="#292a26"
-                                >
-                                  {formatAmount(item.amount, currency)}
-                                </text>
-                                <text
-                                  x={item.x}
-                                  y="270"
-                                  textAnchor="middle"
-                                  fontSize="11"
-                                  fontWeight="600"
-                                  fill="#292a26"
-                                >
-                                  {item.label}
-                                </text>
-                              </g>
-                            );
-                          })}
-                        </svg>
+                              </div>
+                              <span className="text-center font-sans text-xs leading-tight text-anthracite/80">
+                                {point.label}
+                              </span>
+                              <span className="text-center font-sans text-[10px] text-anthracite/80">
+                                {formatAmount(String(point.amount), currency)}
+                              </span>
+                            </div>
+                          );
+                        })}
                       </div>
                     )}
                   </section>
@@ -396,7 +342,7 @@ export default function EquipeTransparenceFinanciere() {
               })}
             </div>
             <p className="mt-4 font-sans text-xs leading-relaxed text-anthracite/70">
-              {translateContent("Les cartes et indicateurs financiers officiels restent alimentés uniquement par l’API; seule cette simulation utilise la dépense de démonstration.")}
+              {translateContent("Les dons proviennent de l’API. La dépense et le solde de remplacement sont simulés, sans date inventée.")}
             </p>
           </div>
         ) : !summaryError && hasSummaryData ? (
