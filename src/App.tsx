@@ -27,6 +27,7 @@ const AdminInvitationPage = lazy(() => import("./pages/admin/AdminInvitationPage
 const AdminDashboardPage = lazy(() => import("./pages/admin/AdminDashboardPage"));
 const AdminMessagesPage = lazy(() => import("./pages/admin/AdminMessagesPage"));
 const AdminPartnershipPage = lazy(() => import("./pages/admin/AdminPartnershipPage"));
+const AdminExpensesPage = lazy(() => import("./pages/admin/AdminExpensesPage"));
 const AdminLibraryPage = lazy(() => import("./pages/admin/AdminLibraryPage"));
 const AdminAdministratorsPage = lazy(() => import("./pages/admin/AdminAdministratorsPage"));
 const AdminSettingsPage = lazy(() => import("./pages/admin/AdminSettingsPage"));
@@ -48,6 +49,7 @@ const routeComponents = {
   adminDashboard: AdminDashboardPage,
   adminMessages: AdminMessagesPage,
   adminPartnerships: AdminPartnershipPage,
+  adminExpenses: AdminExpensesPage,
   adminLibrary: AdminLibraryPage,
   adminAdministrators: AdminAdministratorsPage,
   adminSettings: AdminSettingsPage,
@@ -179,6 +181,7 @@ function App() {
         "adminDashboard",
         "adminMessages",
         "adminPartnerships",
+        "adminExpenses",
         "adminLibrary",
         "adminAdministrators",
         "adminSettings",
@@ -243,6 +246,7 @@ function App() {
     "adminDashboard",
     "adminMessages",
     "adminPartnerships",
+    "adminExpenses",
     "adminLibrary",
     "adminAdministrators",
     "adminSettings",
@@ -266,6 +270,7 @@ function App() {
       adminDashboard: "dashboard.view",
       adminMessages: "messages.view",
       adminPartnerships: "partnerships.view",
+      adminExpenses: "dashboard.view",
       adminLibrary: "resources.view",
       adminAdministrators: "admins.manage",
       adminSettings: "profile.manage",

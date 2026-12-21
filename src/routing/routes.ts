@@ -19,6 +19,7 @@ export type RouteName =
   | "adminDashboard"
   | "adminMessages"
   | "adminPartnerships"
+  | "adminExpenses"
   | "adminLibrary"
   | "adminAdministrators"
   | "adminSettings";
@@ -50,6 +51,7 @@ const routes: RouteDefinition[] = [
   { name: "adminDashboard", fr: "/admin", en: "/en/admin" },
   { name: "adminMessages", fr: "/admin/messages", en: "/en/admin/messages" },
   { name: "adminPartnerships", fr: "/admin/partenariats", en: "/en/admin/partnerships" },
+  { name: "adminExpenses", fr: "/admin/depenses", en: "/en/admin/expenses" },
   { name: "adminLibrary", fr: "/admin/bibliotheque", en: "/en/admin/library" },
   { name: "adminAdministrators", fr: "/admin/administrateurs", en: "/en/admin/administrators" },
   { name: "adminSettings", fr: "/admin/parametres", en: "/en/admin/settings" },

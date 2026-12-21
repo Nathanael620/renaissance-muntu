@@ -11,6 +11,7 @@ type DashboardData = {
 const quickLinks = [
   { title: "Messages", description: "Consulter et traiter les demandes envoyées", href: "/admin/messages" },
   { title: "Partenariats", description: "Suivre les demandes de collaboration", href: "/admin/partenariats" },
+  { title: "Gestion des dépenses", description: "Préparer et suivre les dépenses", href: "/admin/depenses" },
   { title: "Bibliothèque", description: "Gérer les ressources publiées", href: "/admin/bibliotheque" },
   { title: "Administrateurs", description: "Gérer les accès et rôles", href: "/admin/administrateurs" },
 ];
