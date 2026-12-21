@@ -4,6 +4,7 @@ import {
   calculateDemoFinancialPositions,
   createDemoExpense,
   formatExpenseAmount,
+  getDemoExpenseChartData,
   listDemoExpenses,
   transitionDemoExpense,
   updateDemoExpense,
@@ -64,6 +65,39 @@ test("only approved-unpaid and paid expenses affect the CAD balance", () => {
   const cadPosition = positions.get("CAD");
   assert.ok(cadPosition);
   assert.match(formatExpenseAmount(cadPosition.forecast_balance, "CAD"), /-/);
+});
+
+test("demo chart data separates currencies and statuses and excludes undated or ineligible expenses", () => {
+  const chart = getDemoExpenseChartData([
+    makeExpense({ id: "paid-cad", amount: 50, status: "paid", expense_date: "2026-12-03" }),
+    makeExpense({ id: "approved-cad", amount: 7, status: "approved", expense_date: "2026-12-15" }),
+    makeExpense({
+      id: "paid-xaf",
+      amount: 250000,
+      currency: "XAF" as Expense["currency"],
+      status: "paid",
+      expense_date: "2026-12-03",
+    }),
+    makeExpense({ id: "draft", amount: 625, status: "draft", expense_date: null }),
+    makeExpense({ id: "pending", amount: 99, status: "awaiting_approval", expense_date: "2026-12-03" }),
+    makeExpense({ id: "rejected", amount: 99, status: "rejected", expense_date: "2026-12-03" }),
+    makeExpense({ id: "paid-without-valid-date", amount: 5, status: "paid", expense_date: "2026-02-31" }),
+  ]);
+
+  assert.deepEqual(chart.periods, [
+    { period: "2026-12", currency: "CAD", paid: 50, approved_unpaid: 7 },
+    { period: "2026-12", currency: "XAF", paid: 250000, approved_unpaid: null },
+  ]);
+  assert.equal(chart.withoutDate, 2);
+});
+
+test("the public demo chart uses the existing fixtures and omits the undated draft", () => {
+  const chart = getDemoExpenseChartData();
+
+  assert.deepEqual(chart.periods, [
+    { period: "2026-12", currency: "CAD", paid: 275, approved_unpaid: 125 },
+  ]);
+  assert.equal(chart.withoutDate, 1);
 });
 
 test("the workflow only accepts valid transitions and corrections return rejected expenses to draft", () => {

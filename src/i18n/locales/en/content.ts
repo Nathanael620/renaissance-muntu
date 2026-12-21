@@ -519,6 +519,14 @@ const content: Record<string, string> = {
   "Demander un lien d’accès": "Request an access link",
   "Demander un lien d’accès pour les donateurs": "Request an access link for donors",
   "Demander ou retrouver mon lien d’accès": "Request or retrieve my access link",
+  "Données de démonstration — ces dépenses ne représentent pas des opérations financières réelles.":
+    "Demo data — these expenses do not represent real financial operations.",
+  "Dépenses payées": "Paid expenses",
+  "Dépenses de démonstration — payées": "Demo expenses — marked paid",
+  "Dépenses de démonstration — approuvées, non payées":
+    "Demo expenses — approved, not paid",
+  "Dépenses de démonstration sans date exploitable non positionnées sur le graphique :":
+    "Demo expenses without a usable date, not plotted:",
   "Envoi en cours…": "Sending…",
   "Espace donateur": "Donor access",
   "Impossible de vérifier l’accès pour le moment. Aucune donnée financière n’a été chargée.":
@@ -531,6 +539,19 @@ const content: Record<string, string> = {
     "The contributions list is reserved for donors whose access has been confirmed.",
   "La liste des contributions n’a pas été chargée, car l’accès n’a pas pu être vérifié.":
     "The contributions list was not loaded because access could not be verified.",
+  "Les dépenses de démonstration sont exclues des revenus, soldes et indicateurs financiers officiels, qui proviennent uniquement de l’API.":
+    "Demo expenses are excluded from official revenues, balances and financial indicators, which come only from the API.",
+  "Aucune donnée chronologique disponible pour cette devise.":
+    "No chronological data is available for this currency.",
+  "Aucune donnée pour cette série dans cette devise.":
+    "No data is available for this series in this currency.",
+  "Aucune donnée réelle ou de démonstration disponible pour le graphique.":
+    "No real or demo data is available for the chart.",
+  "Revenus réels — données de l’API": "Real revenue — API data",
+  "Revenus réels et dépenses de démonstration par devise et par mois":
+    "Real revenue and demo expenses by currency and month",
+  "Légende": "Legend",
+  "Devise": "Currency",
   "L’accès aux informations financières est confirmé de manière sécurisée par notre service.":
     "Access to financial information is securely confirmed by our service.",
   "Le lien n’a pas pu être vérifié. Réessayez plus tard ou demandez un nouveau lien.":
@@ -550,6 +571,9 @@ const content: Record<string, string> = {
   "Trop de tentatives ont été effectuées. Veuillez patienter avant de réessayer.":
     "Too many attempts have been made. Please wait before trying again.",
   "Transparence financière": "Financial transparency",
+  "Évolution financière": "Financial trends",
+  "Revenus, dépenses et soldes par devise et par période":
+    "Revenue, expenses and balances by currency and period",
   "Vérification de l’accès aux contributions…": "Checking access to contributions…",
   "Vérification de l’accès à la transparence financière…":
     "Checking access to financial transparency…",

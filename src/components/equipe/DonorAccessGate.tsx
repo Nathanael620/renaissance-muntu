@@ -77,7 +77,7 @@ export default function DonorAccessGate() {
       )}
       <a
         href="/donateur/acces"
-        className="mt-4 inline-block rounded-full bg-vert px-5 py-3 text-sm font-semibold text-white transition hover:bg-vert-fonce focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-vert"
+        className="mt-4 inline-flex min-h-11 w-fit max-w-full items-center justify-center rounded-full bg-vert px-5 py-3 text-center text-base font-semibold leading-snug text-white transition hover:bg-vert-fonce focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-vert"
       >
         {translateContent("Demander ou retrouver mon lien d’accès")}
       </a>
